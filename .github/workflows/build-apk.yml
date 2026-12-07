@@ -12,44 +12,162 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Organize project folders automatically
-        run: |
-          mkdir -p www/css www/js www/icons
-          mkdir -p android/app/src/main/java/com/zaygram/mobile
-          mkdir -p android/app/src/main/res/values android/app/src/main/res/xml
-          mkdir -p android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi
-          mkdir -p android/app/src/main/assets/public/css android/app/src/main/assets/public/js android/app/src/main/assets/public/icons
-
-          [ -f index.html ] && cp index.html www/ && cp index.html android/app/src/main/assets/public/
-          [ -f capacitor.config.json ] && cp capacitor.config.json android/app/src/main/assets/
-
-          for f in *.css; do
-            [ -f "$f" ] && cp "$f" www/css/ && cp "$f" android/app/src/main/assets/public/css/
-          done
-          for f in *.js; do
-            [ -f "$f" ] && cp "$f" www/js/ && cp "$f" android/app/src/main/assets/public/js/
-          done
-          for f in icon-*.png; do
-            [ -f "$f" ] && cp "$f" www/icons/ && cp "$f" android/app/src/main/assets/public/icons/
-          done
-
-          [ -f build.gradle ] && cp build.gradle android/build.gradle
-          [ -f settings.gradle ] && cp settings.gradle android/settings.gradle
-          [ -f gradle.properties ] && cp gradle.properties android/gradle.properties
-          [ -f proguard-rules.pro ] && cp proguard-rules.pro android/app/proguard-rules.pro
-          [ -f AndroidManifest.xml ] && cp AndroidManifest.xml android/app/src/main/AndroidManifest.xml
-          [ -f MainActivity.java ] && cp MainActivity.java android/app/src/main/java/com/zaygram/mobile/MainActivity.java
-          [ -f strings.xml ] && cp strings.xml android/app/src/main/res/values/strings.xml
-          [ -f styles.xml ] && cp styles.xml android/app/src/main/res/values/styles.xml
-          [ -f file_paths.xml ] && cp file_paths.xml android/app/src/main/res/xml/file_paths.xml
-          [ -f ic_launcher.png ] && cp ic_launcher.png android/app/src/main/res/mipmap-mdpi/ && cp ic_launcher.png android/app/src/main/res/mipmap-hdpi/ && cp ic_launcher.png android/app/src/main/res/mipmap-xhdpi/ && cp ic_launcher.png android/app/src/main/res/mipmap-xxhdpi/ && cp ic_launcher.png android/app/src/main/res/mipmap-xxxhdpi/
-          [ -f ic_launcher_round.png ] && cp ic_launcher_round.png android/app/src/main/res/mipmap-mdpi/ && cp ic_launcher_round.png android/app/src/main/res/mipmap-hdpi/ && cp ic_launcher_round.png android/app/src/main/res/mipmap-xhdpi/ && cp ic_launcher_round.png android/app/src/main/res/mipmap-xxhdpi/ && cp ic_launcher_round.png android/app/src/main/res/mipmap-xxxhdpi/
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           java-version: '17'
           distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Prepare Android project structure
+        run: |
+          mkdir -p android/app/src/main/java/com/zaygram/mobile
+          mkdir -p android/app/src/main/res/values android/app/src/main/res/xml
+          mkdir -p android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi
+          mkdir -p android/app/src/main/assets/public/css android/app/src/main/assets/public/js android/app/src/main/assets/public/icons
+
+          [ -f index.html ] && cp index.html android/app/src/main/assets/public/
+          [ -f capacitor.config.json ] && cp capacitor.config.json android/app/src/main/assets/
+
+          for f in *.css; do
+            [ -f "$f" ] && cp "$f" android/app/src/main/assets/public/css/
+          done
+          for f in *.js; do
+            [ -f "$f" ] && cp "$f" android/app/src/main/assets/public/js/
+          done
+          for f in icon-*.png; do
+            [ -f "$f" ] && cp "$f" android/app/src/main/assets/public/icons/
+          done
+
+          [ -f AndroidManifest.xml ] && cp AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          [ -f MainActivity.java ] && cp MainActivity.java android/app/src/main/java/com/zaygram/mobile/MainActivity.java
+          [ -f strings.xml ] && cp strings.xml android/app/src/main/res/values/strings.xml
+          [ -f styles.xml ] && cp styles.xml android/app/src/main/res/values/styles.xml
+          [ -f file_paths.xml ] && cp file_paths.xml android/app/src/main/res/xml/file_paths.xml
+          [ -f proguard-rules.pro ] && cp proguard-rules.pro android/app/proguard-rules.pro
+
+          for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            [ -f ic_launcher.png ] && cp ic_launcher.png android/app/src/main/res/$d/
+            [ -f ic_launcher_round.png ] && cp ic_launcher_round.png android/app/src/main/res/$d/
+          done
+
+          cat << 'EOF' > android/settings.gradle
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "ZAYGRAM"
+          include ':app'
+          EOF
+
+          cat << 'EOF' > android/build.gradle
+          plugins {
+              id 'com.android.application' version '8.5.2' apply false
+          }
+          EOF
+
+          cat << 'EOF' > android/gradle.properties
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          android.useAndroidX=true
+          EOF
+
+          if [ ! -f android/app/src/main/AndroidManifest.xml ]; then
+            cat << 'EOF' > android/app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application
+                  android:allowBackup="true"
+                  android:label="ZAYGRAM"
+                  android:supportsRtl="true"
+                  android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+          fi
+
+          if [ ! -f android/app/src/main/java/com/zaygram/mobile/MainActivity.java ]; then
+            cat << 'EOF' > android/app/src/main/java/com/zaygram/mobile/MainActivity.java
+          package com.zaygram.mobile;
+
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+
+          public class MainActivity extends Activity {
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  WebView webView = new WebView(this);
+                  WebSettings settings = webView.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  webView.setWebViewClient(new WebViewClient());
+                  webView.loadUrl("file:///android_asset/public/index.html");
+                  setContentView(webView);
+              }
+          }
+          EOF
+          fi
+
+          cat << 'EOF' > android/app/build.gradle
+          plugins {
+              id 'com.android.application'
+          }
+
+          android {
+              namespace 'com.zaygram.mobile'
+              compileSdk 34
+
+              defaultConfig {
+                  applicationId "com.zaygram.mobile"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName "1.0"
+              }
+
+              buildTypes {
+                  release {
+                      minifyEnabled false
+                  }
+                  debug {
+                      minifyEnabled false
+                  }
+              }
+
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+
+          dependencies {
+              implementation 'androidx.appcompat:appcompat:1.7.0'
+          }
+          EOF
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -58,17 +176,11 @@ jobs:
 
       - name: Build Debug APK
         working-directory: ./android
-        run: gradle assembleDebug --no-daemon
-
-      - name: Locate built APK
-        run: find . -name "*.apk" -print
+        run: gradle :app:assembleDebug --no-daemon
 
       - name: Upload ZAYGRAM APK
         uses: actions/upload-artifact@v4
         with:
           name: ZAYGRAM-Android-APK
-          path: |
-            android/app/build/outputs/apk/debug/*.apk
-            app/build/outputs/apk/debug/*.apk
-            build/outputs/apk/debug/*.apk
+          path: android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

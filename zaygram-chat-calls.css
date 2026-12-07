@@ -1,0 +1,357 @@
+/* ============================================================================
+   ZAYGRAM CHAT MEDIA, STICKERS/GIFs, CALLS, PRESENCE, RECEIPTS & SECURITY
+   ============================================================================ */
+.presence-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.presence-dot.online { background: #34d399; box-shadow: 0 0 8px #34d399; }
+.presence-dot.offline { background: #9ca3af; }
+
+.unread-msg-badge {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff2a9d, #9b30ff);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.receipt-tag {
+  font-size: 10px;
+  margin-top: 3px;
+  display: block;
+  text-align: right;
+  opacity: 0.85;
+}
+.receipt-tag.seen { color: #67e8f9; font-weight: 700; }
+.receipt-tag.delivered { color: #e9d5ff; }
+.receipt-tag.sent { color: rgba(255,255,255,0.65); }
+
+.chat-toolbar-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-top: 1px solid rgba(255, 110, 199, 0.22);
+  background: rgba(12, 7, 22, 0.88);
+  overflow-x: auto;
+}
+.chat-tool-btn {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 110, 199, 0.32);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.chat-tool-btn.active {
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.45), rgba(155, 48, 255, 0.45));
+  border-color: #ff2a9d;
+}
+
+.sticker-gif-drawer {
+  padding: 10px;
+  border-top: 1px solid rgba(255, 110, 199, 0.3);
+  background: rgba(10, 6, 18, 0.96);
+  max-height: 175px;
+  overflow-y: auto;
+}
+.sticker-grid-chat {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+.sticker-grid-chat button {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 110, 199, 0.2);
+  border-radius: 10px;
+  padding: 6px;
+  font-size: 18px;
+  cursor: pointer;
+}
+.gif-grid-chat {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.gif-card-btn {
+  padding: 10px 6px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 110, 199, 0.32);
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.22), rgba(155, 48, 255, 0.22));
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.chat-file-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 110, 199, 0.28);
+  font-size: 12px;
+}
+
+.call-log-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 110, 199, 0.25);
+  margin-bottom: 8px;
+}
+.call-missed { color: #f87171; font-weight: 700; }
+.call-completed { color: #34d399; font-weight: 700; }
+
+/* ============================================================================
+   TIKTOK-STYLE INBOX & MESSAGES LAYOUT (ZAYGRAM GLASS PINK/PURPLE/BLACK)
+   ============================================================================ */
+.zay-inbox-topbar {
+  padding: 58px 14px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.zay-inbox-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  font-weight: 800;
+}
+.zay-inbox-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 110, 199, 0.28);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.zay-inbox-stories-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.zay-inbox-stories-row::-webkit-scrollbar { display: none; }
+.zay-story-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 66px;
+  position: relative;
+  cursor: pointer;
+}
+.zay-note-bubble {
+  position: relative;
+  background: rgba(26, 16, 42, 0.94);
+  border: 1px solid rgba(255, 110, 199, 0.35);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.15;
+  padding: 4px 8px;
+  border-radius: 12px;
+  margin-bottom: -7px;
+  z-index: 3;
+  max-width: 72px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+.zay-story-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(135deg, #2dd4bf, #ff2a9d, #9b30ff);
+  position: relative;
+}
+.zay-story-ring.neutral {
+  background: rgba(255, 255, 255, 0.22);
+}
+.zay-story-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff5ebc, #240c3b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 15px;
+  color: #fff;
+}
+.zay-story-plus-badge {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00d2ff;
+  color: #05050a;
+  font-weight: 900;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #090512;
+}
+.zay-story-online-badge {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #090512;
+}
+.zay-story-name {
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--text-main);
+  max-width: 66px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.zay-inbox-banner {
+  margin: 4px 12px 8px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 110, 199, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+.zay-inbox-feed-list {
+  padding: 0 12px 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.zay-inbox-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  padding: 9px 8px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.zay-inbox-row:active {
+  background: rgba(255, 42, 157, 0.14);
+}
+.zay-inbox-row-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+.zay-inbox-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+.zay-inbox-row-body {
+  min-width: 0;
+  flex: 1;
+}
+.zay-inbox-row-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zay-inbox-row-sub {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.zay-inbox-row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.zay-red-pill-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ff2a5f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.zay-red-dot-sm {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff2a5f;
+  display: inline-block;
+}
+.zay-cam-quick-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 110, 199, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}

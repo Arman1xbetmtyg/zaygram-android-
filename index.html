@@ -1,0 +1,4249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta name="theme-color" content="#090311" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ZAYGRAM" />
+  <meta name="description" content="ZAYGRAM — connect, create and share." />
+  
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>PulseVibe — Full Glass Social App</title>
+  <style>
+:root {
+  --bg-black: #060409;
+  --pink-neon: #ff2a9d;
+  --purple-neon: #9b30ff;
+  --glass-bg: rgba(20, 13, 32, 0.58);
+  --glass-strong: rgba(12, 8, 20, 0.94);
+  --glass-border: rgba(255, 110, 199, 0.36);
+  --glass-highlight: inset 0 1px 1px rgba(255, 255, 255, 0.22);
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.72);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #030205;
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  height: 100%;
+  max-height: 932px;
+  background: var(--bg-black);
+  overflow: hidden;
+  box-shadow: 0 25px 75px rgba(155, 48, 255, 0.34);
+}
+
+@media (min-width: 480px) {
+  .app-shell {
+    height: 93vh;
+    border-radius: 38px;
+    border: 1px solid rgba(255, 110, 199, 0.34);
+  }
+}
+
+.ambient-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle at 20% 20%, #1d092b 0%, #060409 74%);
+  pointer-events: none;
+}
+
+.blob { position: absolute; border-radius: 50%; filter: blur(78px); opacity: 0.72; }
+.blob-pink { width: 320px; height: 320px; background: #ff2a9d; top: 5%; right: -70px; }
+.blob-purple { width: 340px; height: 340px; background: #6c1ce0; top: 38%; left: -90px; }
+.blob-magenta { width: 280px; height: 280px; background: #b81466; bottom: 8%; left: 10%; }
+
+.glass-circle-btn,
+.glass-pill-tabs,
+.glass-action-rail,
+.glass-dock,
+.glass-panel,
+.glass-search-bar,
+.glass-sheet,
+.glass-toast,
+.glass-pill-mini {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(165%);
+  -webkit-backdrop-filter: blur(18px) saturate(165%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), 0 8px 28px rgba(0, 0, 0, 0.5);
+}
+
+.top-nav {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.top-right-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.glass-circle-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-circle-btn.sm-btn { width: 36px; height: 36px; }
+.glass-circle-btn:active { transform: scale(0.93); }
+.live-btn span { font-size: 12.5px; font-weight: 800; letter-spacing: 0.3px; }
+
+.notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff2a9d;
+  box-shadow: 0 0 8px #ff2a9d;
+}
+
+.glass-pill-tabs { display: flex; padding: 4px; border-radius: 999px; gap: 3px; }
+
+.tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.28), rgba(155, 48, 255, 0.28));
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.icon-svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #e86bff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-svg.sm { width: 17px; height: 17px; }
+.filled-home { fill: #c84bff; stroke: #ff5ebc; }
+
+.bottom-nav { position: absolute; bottom: 12px; left: 14px; right: 14px; z-index: 30; }
+
+.glass-dock {
+  height: 58px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 8px;
+}
+
+.dock-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.dock-btn.active {
+  background: rgba(255, 42, 157, 0.2);
+  border-color: rgba(255, 110, 199, 0.38);
+}
+
+.create-btn {
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.38), rgba(155, 48, 255, 0.38));
+  border-color: rgba(255, 110, 199, 0.5);
+}
+
+.glass-toast {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 120;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  white-space: nowrap;
+}
+.glass-toast.show { opacity: 1; }
+
+
+.views-container { position: relative; width: 100%; height: 100%; z-index: 10; }
+.view { display: none; width: 100%; height: 100%; }
+.view.active { display: block; }
+
+.video-feed {
+  width: 100%;
+  height: 100%;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+.video-feed::-webkit-scrollbar { display: none; }
+
+.video-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+
+.video-media, .video-canvas-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+  transition: filter 0.3s ease;
+}
+
+.video-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to bottom, rgba(6,4,9,0.48) 0%, transparent 25%, transparent 60%, rgba(6,4,9,0.9) 100%);
+  pointer-events: none;
+}
+
+.video-sticker-overlay {
+  position: absolute;
+  top: 24%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(14, 10, 22, 0.65);
+  border: 1px solid rgba(255, 110, 199, 0.45);
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  pointer-events: none;
+}
+
+.glass-action-rail {
+  position: absolute;
+  right: 12px;
+  bottom: 86px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 7px;
+  border-radius: 999px;
+  background: rgba(12, 8, 20, 0.62);
+}
+
+.rail-avatar-wrap {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  padding: 2px;
+  background: linear-gradient(135deg, #ff2a9d, #9b30ff);
+  cursor: pointer;
+}
+
+.rail-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #1b1326;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.follow-dot {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff2a9d, #9b30ff);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rail-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.rail-count {
+  font-size: 10px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.rail-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.rail-btn:active { transform: scale(1.12); }
+.rail-btn.liked svg { fill: #ff2a9d; stroke: #ff2a9d; }
+.rail-btn.saved svg { fill: #c04bff; stroke: #ff5ebc; }
+.rail-btn.locked svg { fill: #ff2a9d; stroke: #ffffff; }
+
+.video-meta { position: absolute; left: 16px; right: 76px; bottom: 88px; z-index: 18; pointer-events: none; }
+.meta-user { font-size: 15px; font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+.meta-caption { font-size: 13px; line-height: 1.35; color: rgba(255, 255, 255, 0.9); margin-bottom: 8px; }
+.meta-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(20, 14, 30, 0.55);
+  border: 1px solid rgba(255, 110, 199, 0.28);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.subpage-header { padding: 70px 16px 10px; }
+.glass-search-bar { display: flex; align-items: center; gap: 10px; padding: 10px 15px; border-radius: 999px; }
+.glass-search-bar input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 13.5px; }
+.trending-tags { display: flex; gap: 8px; padding: 4px 16px 12px; overflow-x: auto; scrollbar-width: none; }
+.tag-chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 42, 157, 0.16);
+  border: 1px solid rgba(255, 110, 199, 0.32);
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.discover-grid, .profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  padding: 0 14px 92px;
+  overflow-y: auto;
+  max-height: calc(100% - 140px);
+}
+.grid-tile {
+  position: relative;
+  aspect-ratio: 9 / 14;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 110, 199, 0.25);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.subpage-title-row { padding: 70px 18px 12px; display: flex; align-items: center; justify-content: space-between; }
+.subpage-title-row h2 { font-size: 19px; }
+.glass-chip-badge {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(255, 42, 157, 0.22);
+  border: 1px solid rgba(255, 110, 199, 0.4);
+  font-size: 11.5px;
+}
+.chat-threads {
+  padding: 0 16px 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  max-height: calc(100% - 115px);
+}
+.thread-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: rgba(20, 14, 30, 0.55);
+  border: 1px solid rgba(255, 110, 199, 0.25);
+  cursor: pointer;
+}
+.thread-left { display: flex; align-items: center; gap: 11px; }
+.thread-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff2a9d, #9b30ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+}
+.thread-info strong { display: block; font-size: 14px; }
+.thread-info small { color: var(--text-muted); font-size: 12px; }
+.thread-call-btns { display: flex; gap: 6px; }
+
+.profile-top-bar { padding: 66px 16px 8px; display: flex; align-items: center; justify-content: space-between; }
+.profile-top-actions { display: flex; align-items: center; gap: 7px; }
+.glass-pill-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.coin-dot { color: #ff5ebc; }
+
+.profile-card { margin: 4px 16px 10px; padding: 14px; border-radius: 26px; text-align: center; }
+.profile-avatar-ring {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 7px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #ff2a9d, #9b30ff);
+}
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff5ebc, #240c3b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+.profile-handle { font-size: 15.5px; }
+.profile-bio { font-size: 12px; color: var(--text-muted); margin: 4px 0 10px; }
+.profile-stats { display: flex; justify-content: space-around; margin-bottom: 10px; }
+.stat-box { cursor: pointer; padding: 4px 8px; border-radius: 12px; }
+.stat-box:active { background: rgba(255, 42, 157, 0.16); }
+.stat-box strong { display: block; font-size: 14.5px; }
+.stat-box span { font-size: 11px; color: var(--text-muted); }
+
+.profile-action-row { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.glass-action-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 110, 199, 0.38);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.glass-action-pill.accent { background: linear-gradient(135deg, rgba(255, 42, 157, 0.48), rgba(155, 48, 255, 0.48)); }
+
+.profile-tabs { display: flex; justify-content: space-around; border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 8px; }
+.p-tab { background: transparent; border: none; padding: 5px 16px; border-radius: 999px; cursor: pointer; }
+.p-tab.active { background: rgba(255, 42, 157, 0.24); }
+
+
+.glass-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: rgba(4, 2, 8, 0.76);
+  backdrop-filter: blur(10px);
+  display: none;
+  align-items: flex-end;
+}
+.glass-modal-backdrop.open { display: flex; }
+.glass-modal-backdrop.center-modal { align-items: center; justify-content: center; padding: 16px; }
+
+.glass-sheet {
+  width: 100%;
+  border-radius: 28px 28px 0 0;
+  padding: 12px 16px 22px;
+  background: var(--glass-strong);
+  border-top: 1px solid rgba(255, 110, 199, 0.45);
+  max-height: 84%;
+  overflow-y: auto;
+}
+.glass-sheet.tall-sheet { max-height: 90%; }
+.glass-sheet.full-sheet {
+  height: 100%;
+  max-height: 100%;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-card {
+  width: 100%;
+  border-radius: 28px;
+  padding: 20px 18px;
+  background: rgba(14, 9, 24, 0.96);
+  border: 1px solid rgba(255, 110, 199, 0.45);
+  box-shadow: 0 20px 55px rgba(255, 42, 157, 0.28);
+}
+
+.sheet-handle { width: 38px; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.28); margin: 0 auto 10px; }
+.sheet-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-weight: 700; font-size: 15px; }
+.glass-icon-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Segmented Tabs inside Modals */
+.modal-seg-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 110, 199, 0.25);
+  margin-bottom: 12px;
+}
+.seg-tab {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.seg-tab.active {
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.55), rgba(155, 48, 255, 0.55));
+  color: #fff;
+}
+
+/* 500 Gifts Catalog */
+.gift-filter-bar { display: flex; gap: 6px; margin-bottom: 8px; overflow-x: auto; scrollbar-width: none; }
+.gift-cat-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 110, 199, 0.3);
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 11.5px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.gift-cat-btn.active { background: #ff2a9d; border-color: #ff2a9d; }
+.gift-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+  max-height: 290px;
+  overflow-y: auto;
+}
+.gift-card {
+  padding: 10px 6px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 110, 199, 0.28);
+  text-align: center;
+  cursor: pointer;
+}
+.gift-card:active { transform: scale(0.95); border-color: #ff2a9d; }
+.gift-emoji { font-size: 24px; display: block; margin-bottom: 3px; }
+.gift-name { font-size: 11px; font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gift-cost { font-size: 10.5px; color: #ff7ac6; }
+
+/* Wallet, Creator Earnings & Withdrawals */
+.wallet-balance-card {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.28), rgba(155, 48, 255, 0.28));
+  border: 1px solid rgba(255, 110, 199, 0.45);
+  margin-bottom: 12px;
+}
+.wallet-balance-card small { color: var(--text-muted); font-size: 11px; }
+.wallet-balance-card h3 { font-size: 18px; margin-top: 2px; }
+.section-label { font-size: 11.5px; font-weight: 700; color: #ff85cb; margin: 10px 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.coin-packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pkg-btn {
+  padding: 10px 6px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 110, 199, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+}
+.pkg-btn strong { display: block; font-size: 13px; }
+.pkg-btn span { font-size: 11.5px; color: #ff7ac6; }
+.payment-methods { display: flex; gap: 6px; flex-wrap: wrap; }
+.pay-method {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+.pay-method.active { border-color: #ff2a9d; background: rgba(255, 42, 157, 0.25); }
+.tx-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.tx-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.earnings-stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
+.earn-box {
+  padding: 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 110, 199, 0.26);
+}
+.earn-box small { color: var(--text-muted); font-size: 11px; display: block; }
+.earn-box strong { font-size: 16px; color: #ff85cb; }
+
+/* Camera & Video Editor */
+.camera-stage {
+  position: relative;
+  height: 210px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #2a0e42, #07050a);
+  border: 1px solid rgba(255, 110, 199, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.camera-stage video { width: 100%; height: 100%; object-fit: cover; transition: filter 0.25s ease; }
+.camera-placeholder { position: absolute; text-align: center; font-size: 13px; color: var(--text-muted); padding: 0 20px; }
+.rec-indicator {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  background: #ff2a9d;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  display: none;
+}
+.rec-indicator.active { display: block; }
+.camera-controls { display: flex; align-items: center; justify-content: space-around; margin-bottom: 10px; }
+.record-shutter {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background: #ff2a9d;
+  cursor: pointer;
+  box-shadow: 0 0 18px rgba(255, 42, 157, 0.7);
+}
+.record-shutter.recording { border-radius: 14px; background: #ff0055; }
+
+.editor-panel {
+  padding: 10px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 110, 199, 0.25);
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.editor-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+.filter-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.filter-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 110, 199, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 11px;
+  cursor: pointer;
+}
+.filter-chip.active { background: #9b30ff; border-color: #ff2a9d; }
+
+/* Live Stream */
+.live-top-overlay { display: flex; justify-content: space-between; align-items: center; }
+.live-host-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(20, 14, 30, 0.65);
+  border: 1px solid rgba(255, 110, 199, 0.4);
+  font-size: 12.5px;
+}
+.live-dot { background: #ff2a9d; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; }
+.live-stage-visual { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.live-aura-ring {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ff2a9d, #6c1ce0);
+  box-shadow: 0 0 45px rgba(255, 42, 157, 0.75);
+  margin-bottom: 12px;
+}
+.live-topic { font-weight: 700; font-size: 15px; }
+.live-chat-box { max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.live-msg {
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 12.5px;
+  width: fit-content;
+  max-width: 88%;
+}
+.live-msg strong { color: #ff7ac6; margin-right: 5px; }
+.live-bottom-bar, .comment-input-row, .create-form, .settings-form { display: flex; gap: 8px; }
+.create-form, .settings-form { flex-direction: column; }
+
+input[type="text"], input[type="password"], input[type="email"], input[type="number"], select {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 110, 199, 0.35);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  outline: none;
+  font-size: 13px;
+}
+
+.glass-send-btn, .glass-primary-btn {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 110, 199, 0.55);
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.75), rgba(155, 48, 255, 0.75));
+  color: #fff;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.full-w { width: 100%; }
+
+/* DM & Calls */
+.call-actions { display: flex; align-items: center; gap: 8px; }
+.dm-messages { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 8px 0; }
+.dm-bubble {
+  padding: 10px 14px;
+  border-radius: 18px;
+  max-width: 78%;
+  font-size: 13.5px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 110, 199, 0.25);
+}
+.dm-bubble.me { align-self: flex-end; background: linear-gradient(135deg, rgba(255, 42, 157, 0.45), rgba(155, 48, 255, 0.45)); }
+
+.call-screen { align-items: center; justify-content: center; text-align: center; }
+.call-badge { padding: 5px 14px; border-radius: 999px; background: rgba(255, 42, 157, 0.25); border: 1px solid #ff2a9d; font-size: 11px; font-weight: 800; }
+.call-avatar-pulse {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #ff2a9d, #9b30ff);
+  box-shadow: 0 0 40px rgba(255, 42, 157, 0.6);
+  margin: 18px 0;
+}
+.call-avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #140c22;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 800;
+}
+.call-controls-bar { display: flex; gap: 18px; margin-top: 28px; align-items: center; }
+.end-call-btn { padding: 14px 28px; border-radius: 999px; border: none; background: #ff1e56; color: #fff; font-weight: 800; cursor: pointer; }
+
+.settings-toggles { display: flex; flex-direction: column; gap: 8px; }
+.toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+}
+.toggle-row input { accent-color: #ff2a9d; width: 18px; height: 18px; }
+
+.comments-list { max-height: 230px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.comment-bubble { padding: 9px 12px; border-radius: 15px; background: rgba(255, 255, 255, 0.07); font-size: 13px; }
+.comment-bubble strong { color: #ff7ac6; display: block; font-size: 12px; }
+
+/* Admin & Security */
+.admin-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+.admin-kpi {
+  padding: 10px 8px;
+  border-radius: 15px;
+  background: rgba(255, 42, 157, 0.14);
+  border: 1px solid rgba(255, 110, 199, 0.32);
+  text-align: center;
+}
+.admin-kpi strong { display: block; font-size: 15px; color: #fff; }
+.admin-kpi span { font-size: 10.5px; color: var(--text-muted); }
+.danger-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #ff2a9d;
+  background: rgba(255, 42, 157, 0.25);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+  
+/* ============================================================================
+   ZAYGRAM INBOX & MESSAGES POLISHED GLASS UI (INLINE GUARANTEE)
+   ============================================================================ */
+#inboxView {
+  overflow-y: auto !important;
+  scrollbar-width: none;
+  padding-bottom: 92px;
+}
+#inboxView::-webkit-scrollbar { display: none; }
+
+.zay-inbox-topbar {
+  padding: 58px 14px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.zay-inbox-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #fff;
+}
+.zay-inbox-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 110, 199, 0.28);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.zay-inbox-stories-row {
+  display: flex;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 14px 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.zay-inbox-stories-row::-webkit-scrollbar { display: none; }
+
+.zay-story-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 68px;
+  min-width: 68px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.zay-note-bubble {
+  background: rgba(26, 16, 42, 0.95);
+  border: 1px solid rgba(255, 110, 199, 0.38);
+  color: #fff;
+  font-size: 10px;
+  line-height: 1.15;
+  padding: 4px 7px;
+  border-radius: 12px;
+  margin-bottom: -6px;
+  z-index: 3;
+  max-width: 72px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zay-story-ring {
+  width: 56px;
+  height: 56px;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: linear-gradient(135deg, #2dd4bf, #ff2a9d, #9b30ff);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.zay-story-ring.neutral {
+  background: rgba(255, 255, 255, 0.22);
+}
+.zay-story-core {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff5ebc, #240c3b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 14px;
+  color: #fff;
+}
+.zay-story-plus-badge {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #00d2ff;
+  color: #05050a;
+  font-weight: 900;
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #090512;
+}
+.zay-story-online-badge {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: #22c55e;
+  border: 2px solid #090512;
+}
+.zay-story-name {
+  margin-top: 5px;
+  font-size: 11px;
+  color: var(--text-main);
+  max-width: 68px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.zay-inbox-banner {
+  margin: 4px 12px 8px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 110, 199, 0.24);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+.zay-inbox-feed-list {
+  padding: 0 12px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.zay-inbox-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  padding: 9px 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 110, 199, 0.14);
+  cursor: pointer;
+}
+.zay-inbox-row:active {
+  background: rgba(255, 42, 157, 0.15);
+}
+.zay-inbox-row-left {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  flex: 1;
+}
+.zay-inbox-icon-circle {
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  min-height: 46px !important;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+.zay-inbox-row-body {
+  min-width: 0;
+  flex: 1;
+}
+.zay-inbox-row-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.zay-inbox-row-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+.zay-inbox-row-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.zay-red-pill-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ff2a5f;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.zay-red-dot-sm {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff2a5f;
+  display: inline-block;
+}
+.zay-cam-quick-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 110, 199, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+
+/* ============================================================================
+   ZAYGRAM WALLET & STUDIO — UPGRADED DESIGN & INTERACTIVE EARNINGS STUDIO
+   ============================================================================ */
+#walletModal .glass-sheet.tall-sheet {
+  background: linear-gradient(180deg, rgba(18, 10, 32, 0.98) 0%, rgba(9, 5, 18, 0.99) 100%);
+  border-top: 1px solid rgba(255, 110, 199, 0.55);
+  box-shadow: 0 -18px 50px rgba(255, 42, 157, 0.25);
+}
+#walletModal .wallet-balance-card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px 16px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.34) 0%, rgba(123, 31, 162, 0.32) 55%, rgba(25, 12, 46, 0.85) 100%);
+  border: 1px solid rgba(255, 133, 203, 0.5);
+  box-shadow: 0 10px 28px rgba(255, 42, 157, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+#walletModal .wallet-balance-card small {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+}
+#walletModal .wallet-balance-card h3 {
+  font-size: 20px;
+  font-weight: 800;
+  margin-top: 4px;
+  letter-spacing: -0.3px;
+}
+#walletModal .earn-box {
+  padding: 14px 13px;
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.07), rgba(255, 42, 157, 0.06));
+  border: 1px solid rgba(255, 110, 199, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+#walletModal .earn-box small {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 4px;
+}
+#walletModal .earn-box strong {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #ff7ac6;
+}
+.zay-studio-actions-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.zay-studio-mini-btn {
+  flex: 1;
+  padding: 9px 10px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 110, 199, 0.38);
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.zay-studio-mini-btn:active {
+  transform: scale(0.98);
+  background: rgba(255, 42, 157, 0.22);
+}
+.zay-convert-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  color: #6ee7b7;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+
+/* ============================================================================
+   ZAYGRAM GLASS COMPOSE BAR & BUTTONS (PINK / PURPLE / BLACK FROSTED GLASS)
+   ============================================================================ */
+#dmForm.comment-input-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px 14px;
+  background: linear-gradient(180deg, rgba(16, 9, 28, 0.86) 0%, rgba(7, 4, 15, 0.96) 100%);
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  border-top: 1px solid rgba(255, 110, 199, 0.28);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+#dmForm .glass-circle-btn.sm-btn {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 110, 199, 0.24), rgba(24, 13, 44, 0.84) 72%);
+  border: 1px solid rgba(255, 110, 199, 0.42);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+#dmForm .glass-circle-btn.sm-btn:hover {
+  border-color: rgba(255, 133, 203, 0.78);
+  box-shadow: 0 0 16px rgba(255, 42, 157, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+#dmForm .glass-circle-btn.sm-btn:active {
+  transform: scale(0.92);
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.48), rgba(155, 48, 255, 0.48));
+}
+
+#dmForm #dmInput {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(155, 48, 255, 0.08));
+  border: 1px solid rgba(255, 110, 199, 0.36);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.12), 0 4px 12px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #ffffff;
+  font-size: 13px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#dmForm #dmInput:focus {
+  border-color: rgba(255, 110, 199, 0.82);
+  box-shadow: 0 0 16px rgba(255, 42, 157, 0.24), inset 0 1px 2px rgba(255, 255, 255, 0.18);
+}
+
+#dmForm .glass-send-btn {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.88) 0%, rgba(155, 48, 255, 0.88) 100%);
+  border: 1px solid rgba(255, 166, 217, 0.72);
+  box-shadow: 0 6px 20px rgba(255, 42, 157, 0.38), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+#dmForm .glass-send-btn:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 24px rgba(255, 42, 157, 0.52), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+}
+
+#dmForm .glass-send-btn:active {
+  transform: scale(0.94);
+}
+
+
+/* ============================================================================
+   WHATSAPP-STYLE CHAT SCREEN DESIGN (ADAPTED TO ZAYGRAM PINK/PURPLE/BLACK)
+   ============================================================================ */
+#directChatModal .glass-sheet.full-sheet {
+  padding: 0;
+  gap: 0;
+  background:
+    radial-gradient(circle at 18% 14%, rgba(255, 42, 157, 0.14), transparent 42%),
+    radial-gradient(circle at 82% 76%, rgba(155, 48, 255, 0.16), transparent 48%),
+    linear-gradient(180deg, #12091e 0%, #0a0612 52%, #07040d 100%);
+  border: none;
+}
+
+#directChatModal .sheet-header {
+  margin-bottom: 0;
+  padding: 12px 12px 10px;
+  background: rgba(20, 11, 34, 0.92);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 110, 199, 0.22);
+}
+
+.zay-wa-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.zay-wa-back-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.zay-wa-peer-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff5ebc, #240c3b);
+  border: 1.5px solid rgba(255, 110, 199, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 13px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.zay-wa-peer-meta {
+  min-width: 0;
+}
+
+.zay-wa-peer-meta strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zay-wa-peer-meta small {
+  display: block;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 1px;
+}
+
+#directChatModal .dm-messages {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 12px 14px;
+  scrollbar-width: none;
+}
+#directChatModal .dm-messages::-webkit-scrollbar { display: none; }
+
+#directChatModal .dm-bubble {
+  position: relative;
+  max-width: 78%;
+  padding: 7px 11px 6px;
+  border-radius: 14px;
+  background: rgba(34, 22, 54, 0.94);
+  border: 1px solid rgba(255, 110, 199, 0.22);
+  color: #f8f5ff;
+  font-size: 13.5px;
+  line-height: 1.35;
+  align-self: flex-start;
+  border-top-left-radius: 4px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+#directChatModal .dm-bubble.me {
+  align-self: flex-end;
+  background: linear-gradient(135deg, rgba(155, 48, 255, 0.42), rgba(255, 42, 157, 0.34));
+  border: 1px solid rgba(255, 133, 203, 0.42);
+  border-top-right-radius: 4px;
+  border-top-left-radius: 14px;
+}
+
+.zay-wa-reply-box {
+  margin-bottom: 5px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  background: rgba(10, 6, 18, 0.55);
+  border-left: 3px solid #ff5ebc;
+}
+.zay-wa-reply-box strong {
+  display: block;
+  font-size: 11px;
+  color: #ff85cb;
+  margin-bottom: 2px;
+}
+.zay-wa-reply-box span {
+  display: block;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.zay-wa-meta-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  float: right;
+  margin-left: 10px;
+  margin-top: 4px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.zay-wa-ticks {
+  color: #67e8f9;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.zay-wa-bottom-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px 14px;
+  background: rgba(16, 9, 28, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255, 110, 199, 0.22);
+}
+
+.zay-wa-plus-btn {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 110, 199, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 21px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.zay-wa-input-pill {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 110, 199, 0.32);
+  display: flex;
+  align-items: center;
+  padding: 0 8px 0 13px;
+  gap: 4px;
+}
+
+.zay-wa-input-pill input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  color: #fff;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.zay-wa-inline-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.zay-wa-right-circle {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 133, 203, 0.55);
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.85), rgba(155, 48, 255, 0.85));
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(255, 42, 157, 0.35);
+}
+
+
+/* ============================================================================
+   MODERN P2P SEND Z-COINS & CONTEMPORARY GLASS WALLET UI
+   ============================================================================ */
+.zay-send-card {
+  padding: 15px;
+  border-radius: 22px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.08), rgba(155, 48, 255, 0.09) 55%, rgba(255, 42, 157, 0.08));
+  border: 1px solid rgba(255, 133, 203, 0.36);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.zay-send-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.zay-send-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.zay-send-sub {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.68);
+  margin-top: 2px;
+}
+.zay-send-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #67e8f9;
+  background: rgba(103, 232, 249, 0.12);
+  border: 1px solid rgba(103, 232, 249, 0.35);
+  white-space: nowrap;
+}
+.zay-quick-coin-pills {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.zay-coin-chip {
+  padding: 8px 4px;
+  border-radius: 13px;
+  border: 1px solid rgba(255, 110, 199, 0.35);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.zay-coin-chip:hover,
+.zay-coin-chip.active {
+  background: linear-gradient(135deg, rgba(255, 42, 157, 0.65), rgba(155, 48, 255, 0.65));
+  border-color: rgba(255, 166, 217, 0.85);
+  box-shadow: 0 4px 14px rgba(255, 42, 157, 0.32);
+}
+.zay-modern-send-btn {
+  margin-top: 4px;
+  padding: 12px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 166, 217, 0.75);
+  background: linear-gradient(135deg, #ff2a9d 0%, #9b30ff 100%);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(255, 42, 157, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.zay-modern-send-btn:hover {
+  filter: brightness(1.07);
+}
+.zay-modern-send-btn:active {
+  transform: scale(0.97);
+}
+
+</style>
+  <link rel="stylesheet" href="css/zaygram-wallet.css" />
+  <link rel="stylesheet" href="css/zaygram-status.css" />
+  <link rel="stylesheet" href="css/zaygram-chat-calls.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+/* === ZAYGRAM FULL-SCREEN EDGE-TO-EDGE OVERRIDE === */
+html, body {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+#app, #root, .app, .app-container, .main-wrapper, .page-container, .viewport, .container, .wrapper {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100dvh !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.modal, .modal-dialog, .modal-content, .drawer, .sheet, .bottom-sheet, .popup {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="ambient-bg">
+      <div class="blob blob-pink"></div>
+      <div class="blob blob-purple"></div>
+      <div class="blob blob-magenta"></div>
+    </div>
+
+    <!-- TOP NAVIGATION -->
+    <header class="top-nav">
+      <button class="glass-circle-btn live-btn" id="openLiveBtn" aria-label="Live">
+        <span>Live</span>
+      </button>
+
+      <div class="glass-pill-tabs" role="tablist">
+        <button class="tab-btn" data-tab="following">Following</button>
+        <button class="tab-btn active" data-tab="foryou">For you</button>
+      </div>
+
+      <div class="top-right-group">
+        <button class="glass-circle-btn sm-btn" id="openNotifBtn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" class="icon-svg sm">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot" id="notifUnreadDot"></span>
+        </button>
+        <button class="glass-circle-btn sm-btn" id="topSearchBtn" aria-label="Search">
+          <svg viewBox="0 0 24 24" class="icon-svg sm">
+            <circle cx="11" cy="11" r="6.5" />
+            <line x1="16" y1="16" x2="20.5" y2="20.5" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN VIEWS -->
+    <main class="views-container">
+      <!-- 1. HOME FEED (FOR YOU & FOLLOWING) -->
+      <section class="view active" id="feedView">
+        <!-- ZAYGRAM 24H STATUS BAR -->
+        <div class="zay-status-rail-wrap">
+          <div class="zay-status-rail" id="zayStatusRail"></div>
+        </div>
+        <div class="video-feed" id="videoFeed"></div>
+      </section>
+
+      <!-- 2. SEARCH & EXPLORE -->
+      <section class="view" id="discoverView">
+        <div class="subpage-header">
+          <div class="glass-search-bar">
+            <svg viewBox="0 0 24 24" class="icon-svg sm">
+              <circle cx="11" cy="11" r="6.5" />
+              <line x1="16" y1="16" x2="20.5" y2="20.5" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search creators, sounds, hashtags..." />
+          </div>
+        </div>
+        <div class="trending-tags" id="trendingTags"></div>
+        <div class="discover-grid" id="discoverGrid"></div>
+      </section>
+
+      <!-- 3. PRIVATE MESSAGES & INBOX (TIKTOK-STYLE LAYOUT) -->
+      <section class="view" id="inboxView">
+        <!-- Top Header: Add Friends icon | Inbox + Active Status Pill | Search & Privacy -->
+        <div class="zay-inbox-topbar">
+          <button type="button" class="glass-circle-btn sm-btn" onclick="switchView('friendsView')" aria-label="Add Friends" title="Friends & Add Status">
+            <svg viewBox="0 0 24 24" class="icon-svg sm">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="8.5" cy="7" r="4"/>
+              <line x1="20" y1="8" x2="20" y2="14"/>
+              <line x1="17" y1="11" x2="23" y2="11"/>
+            </svg>
+          </button>
+
+          <div class="zay-inbox-title-wrap">
+            <span>Inbox</span>
+            <span class="zay-inbox-status-pill" id="dbStatusBadge"><span class="presence-dot online" style="margin:0;"></span> ▾</span>
+          </div>
+
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="glass-circle-btn sm-btn" onclick="ZaygramChatSecurity.openChatSecurityModal()" title="Chat Privacy & Cloud Sync">🔒</button>
+            <button type="button" class="glass-circle-btn sm-btn" onclick="switchView('discoverView')" aria-label="Search">
+              <svg viewBox="0 0 24 24" class="icon-svg sm">
+                <circle cx="11" cy="11" r="6.5" />
+                <line x1="16" y1="16" x2="20.5" y2="20.5" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Horizontal Stories / Notes Row (Create + Friends with Notes & Status Rings) -->
+        <div class="zay-inbox-stories-row" id="zayInboxStoriesRow"></div>
+
+        <!-- Chats vs Call History Switcher -->
+        <div class="modal-seg-tabs" style="margin:2px 14px 8px;">
+          <button type="button" class="seg-tab active" onclick="document.getElementById('zayChatsTabPane').style.display='block'; document.getElementById('zayCallsTabPane').style.display='none'; this.parentElement.querySelectorAll('.seg-tab').forEach(b=>b.classList.remove('active')); this.classList.add('active');">Inbox &amp; Chats</button>
+          <button type="button" class="seg-tab" onclick="document.getElementById('zayChatsTabPane').style.display='none'; document.getElementById('zayCallsTabPane').style.display='block'; this.parentElement.querySelectorAll('.seg-tab').forEach(b=>b.classList.remove('active')); this.classList.add('active'); ZaygramChatSecurity.renderCallHistory('all');">Calls</button>
+        </div>
+
+        <div id="zayChatsTabPane">
+          <!-- New Followers Highlight Banner -->
+          <div class="zay-inbox-banner" onclick="document.getElementById('openNotifBtn')?.click()">
+            <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+              <div class="zay-inbox-icon-circle" style="width:42px; height:42px; background:linear-gradient(135deg,#00c6ff,#9b30ff); font-size:17px;">👥</div>
+              <div style="min-width:0;">
+                <div style="font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">@velvet.motion and @echo.beats</div>
+                <div style="font-size:11.5px; color:var(--text-muted);">started following you</div>
+              </div>
+            </div>
+            <span class="zay-red-pill-count">2</span>
+          </div>
+
+          <!-- Unified Inbox Rows (Activity, Pinned Chat, Archive, System Notifications, Direct Threads) -->
+          <div class="zay-inbox-feed-list" id="chatThreads"></div>
+        </div>
+
+        <div id="zayCallsTabPane" style="display:none; padding:0 14px 90px;">
+          <div style="display:flex; gap:6px; margin-bottom:10px;">
+            <button type="button" class="glass-pill-mini" onclick="ZaygramChatSecurity.renderCallHistory('all')">All Calls</button>
+            <button type="button" class="glass-pill-mini" onclick="ZaygramChatSecurity.renderCallHistory('missed')">Missed Calls</button>
+            <button type="button" class="glass-pill-mini" onclick="ZaygramChatSecurity.renderCallHistory('completed')">Completed</button>
+          </div>
+          <div id="zayCallHistoryList"></div>
+        </div>
+      </section>
+
+      <!-- FRIENDS & STATUS VIEW -->
+      <section class="view" id="friendsView">
+        <div class="subpage-title-row">
+          <h2>Friends &amp; Status</h2>
+          <button type="button" class="glass-pill-mini" onclick="ZaygramStatus.openComposer()">+ Add Status</button>
+        </div>
+
+        <div class="glass-panel" style="margin:0 14px 12px; padding:10px 12px; border-radius:20px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <span class="section-label" style="margin:0;">Active Statuses</span>
+            <button type="button" class="glass-pill-mini" style="font-size:10.5px; padding:3px 9px;" onclick="ZaygramStatus.openComposer()">+ Add Status</button>
+          </div>
+          <div class="zay-status-rail" id="zayFriendsTabStatusRail"></div>
+        </div>
+
+        <div id="zayFriendsListContainer" style="padding:0 14px 84px;"></div>
+      </section>
+
+      <!-- 4. USER PROFILE -->
+      <section class="view" id="profileView">
+        <div class="profile-top-bar">
+          <button class="glass-pill-mini" id="openWalletBtn">
+            <span class="coin-dot">&#9672;</span>
+            <span id="headerCoinBalance">2,450</span>
+          </button>
+          <div class="profile-top-actions">
+            <button class="glass-pill-mini" onclick="ZaygramStatus.openComposer()" title="Add Status">+ Status</button>
+            <button class="glass-pill-mini" onclick="ZaygramStatus.openPrivacyAndArchiveModal()" title="Status Privacy & Archive">Archive</button>
+            <button class="glass-circle-btn sm-btn" id="openAdminBtn" aria-label="Admin & Security">
+              <svg viewBox="0 0 24 24" class="icon-svg sm">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            </button>
+            <button class="glass-circle-btn sm-btn" id="openAuthLockBtn" aria-label="Lock / Account Auth">
+              <svg viewBox="0 0 24 24" class="icon-svg sm">
+                <rect x="5" y="11" width="14" height="10" rx="2"/>
+                <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+              </svg>
+            </button>
+            <button class="glass-circle-btn sm-btn" id="openSettingsBtn" aria-label="Settings">
+              <svg viewBox="0 0 24 24" class="icon-svg sm">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="profile-card glass-panel">
+          <div class="profile-avatar-ring" id="profileAvatarRingWrap" style="position:relative; cursor:pointer;" onclick="ZaygramStatus.handleProfileAvatarClick()" title="View or Add Status">
+            <div class="profile-avatar" id="profileAvatarInitials">NC</div>
+            <button type="button" class="my-status-plus" style="width:22px; height:22px; font-size:14px; bottom:0; right:0;" onclick="event.stopPropagation(); ZaygramStatus.openComposer()" aria-label="Add Status">+</button>
+          </div>
+          <div style="margin-top:6px; margin-bottom:2px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="glass-pill-mini" id="copyProfileLinkBtn" style="font-size:11px; padding:4px 11px;" onclick="copyTextToClipboard(getProfileShareUrl(), 'Profile link copied!')">🔗 Copy Link</button>
+          </div>
+          <div style="margin-top:4px; margin-bottom:2px;">
+            <button type="button" class="glass-pill-mini" style="font-size:11px; padding:4px 11px;" onclick="ZaygramStatus.openComposer()">+ Add Status</button>
+          </div>
+          <h2 class="profile-handle" id="profileDisplayName">@neon.creator</h2>
+          <p class="profile-bio" id="profileBioText">Digital creator • Live streamer • Glass aesthetic</p>
+
+          <div class="profile-stats">
+            <div class="stat-box" id="statFollowingBox"><strong id="statFollowingCount">148</strong><span>Following</span></div>
+            <div class="stat-box" id="statFollowersBox"><strong id="statFollowersCount">24.8K</strong><span>Followers</span></div>
+            <div class="stat-box"><strong id="statLikesCount">6.0K</strong><span>Likes</span></div>
+          </div>
+
+          <div class="profile-action-row">
+            <button class="glass-action-pill" id="editAccountBtn">Account</button>
+            <button class="glass-action-pill accent" id="walletShortcutBtn">Creator Earnings</button>
+          </div>
+
+                    <!-- FRIENDS & MY STATUS BAR INSIDE PROFILE -->
+          <div class="glass-panel" style="margin:6px 0 10px; padding:10px 12px; border-radius:20px; text-align:left;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="section-label" style="margin:0;">Friends &amp; My Status</span>
+              <button type="button" class="glass-pill-mini" style="font-size:10.5px; padding:3px 10px;" onclick="ZaygramStatus.openComposer()">+ Add Status</button>
+            </div>
+            <div class="zay-status-rail" id="zayFriendsProfileStatusRail"></div>
+          </div>
+
+          <div class="profile-tabs">
+            <button class="p-tab active" data-ptab="videos" aria-label="Videos">
+              <svg viewBox="0 0 24 24" class="icon-svg sm"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            </button>
+            <button class="p-tab" data-ptab="liked" aria-label="Liked">
+              <svg viewBox="0 0 24 24" class="icon-svg sm"><path d="M12 20.5s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 8.8 6c1.5 0 2.6.8 3.2 1.8C12.6 6.8 13.7 6 15.2 6a4.3 4.3 0 0 1 4.3 4.3c0 5.4-7.5 10.2-7.5 10.2z"/></svg>
+            </button>
+            <button class="p-tab" data-ptab="saved" aria-label="Saved">
+              <svg viewBox="0 0 24 24" class="icon-svg sm"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>
+            </button>
+            <button class="p-tab" data-ptab="locked" aria-label="Locked">
+              <svg viewBox="0 0 24 24" class="icon-svg sm"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="profile-grid" id="profileGrid"></div>
+      </section>
+    </main>
+
+    <!-- BOTTOM DOCK -->
+    <nav class="bottom-nav">
+      <div class="glass-dock">
+        <button class="dock-btn active" data-nav="feedView" aria-label="Home">
+          <svg viewBox="0 0 24 24" class="icon-svg filled-home">
+            <path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H15v-6h-6v6H4.5A1.5 1.5 0 0 1 3 20v-9.5z" />
+          </svg>
+        </button>
+
+
+
+        <button class="dock-btn" data-nav="friendsView" aria-label="Friends">
+          <svg viewBox="0 0 24 24" class="icon-svg">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+        </button>
+
+        <button class="dock-btn create-btn" id="openCameraModal" aria-label="Create & Edit Video">
+          <svg viewBox="0 0 24 24" class="icon-svg">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+        </button>
+
+        <button class="dock-btn" data-nav="inboxView" aria-label="Messages">
+          <svg viewBox="0 0 24 24" class="icon-svg">
+            <path d="M4 5h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H8l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" />
+            <line x1="7" y1="9.5" x2="15" y2="9.5" />
+            <line x1="7" y1="13" x2="12" y2="13" />
+          </svg>
+        </button>
+
+        <button class="dock-btn" data-nav="profileView" aria-label="Profile">
+          <svg viewBox="0 0 24 24" class="icon-svg">
+            <circle cx="12" cy="8" r="3.8" />
+            <path d="M5 19.5c0-3.5 3.1-5.5 7-5.5s7 2 7 5.5" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MODAL 1: COMMENTS -->
+    <div class="glass-modal-backdrop" id="commentsDrawer">
+      <div class="glass-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span id="commentHeaderCount">Comments</span>
+          <button class="glass-icon-close" data-close="commentsDrawer">&times;</button>
+        </div>
+        <div class="comments-list" id="commentsList"></div>
+        <form class="comment-input-row" id="commentForm">
+          <input type="text" id="commentInput" placeholder="Write a comment..." required />
+          <button type="submit" class="glass-send-btn">Post</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 2: LIVE GIFTS (500 GIFTS CATALOG) -->
+    <div class="glass-modal-backdrop" id="giftModal">
+      <div class="glass-sheet tall-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span>Live Gifts <small id="giftCountBadge" style="color:#ff85cb;font-weight:600;">(500 Gifts)</small></span>
+          <span class="coin-pill">&#9672; <b id="giftModalBalance">2,450</b></span>
+          <button class="glass-icon-close" data-close="giftModal">&times;</button>
+        </div>
+        <div style="margin-bottom:8px;">
+          <input type="text" id="giftSearchInput" placeholder="Search 500 gifts by name or coins..." style="width:100%;" />
+        </div>
+        <div class="gift-filter-bar" id="giftCategoryBar"></div>
+        <div class="gift-grid" id="giftGrid"></div>
+        <button class="glass-primary-btn full-w" id="rechargeFromGiftBtn">+ Top Up Coins</button>
+      </div>
+    </div>
+
+    <!-- MODAL 3: ZAYGRAM WALLET, PAYMENTS & ADMIN STUDIO -->
+    <div class="glass-modal-backdrop" id="walletModal">
+      <div class="glass-sheet tall-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span>ZAYGRAM Wallet & Studio</span>
+          <button class="glass-icon-close" data-close="walletModal">&times;</button>
+        </div>
+
+        <div class="modal-seg-tabs">
+          <button type="button" class="seg-tab active" data-wtab="sendcoins">Send Coins</button>
+          <button type="button" class="seg-tab" data-wtab="history" onclick="ZaygramPayments.loadHistory()">History</button>
+          <button type="button" class="seg-tab" data-wtab="earnings">Earnings</button>
+          <button type="button" class="seg-tab" data-wtab="withdraw">Withdraw</button>
+          <button type="button" class="seg-tab" id="zayAdminTabBtn" style="display:none;" data-wtab="admin" onclick="ZaygramPayments.renderAdminDashboard()">Admin</button>
+        </div>
+
+        <div class="wallet-balance-card">
+          <div>
+            <small>Z-Coins Balance</small>
+            <h3 id="walletCoinDisplay" class="zcoin-badge" style="font-size:18px;">2,450 Z-Coins</h3>
+          </div>
+          <div>
+            <small>Cash Balance</small>
+            <h3 id="cashBalanceDisplay">$184.50</h3>
+          </div>
+        </div>
+
+        <!-- MODERN PANE: SEND Z-COINS TO ANOTHER USER -->
+        <div class="wallet-tab-pane" id="walletPane_sendcoins">
+          <div class="zay-send-card">
+            <div class="zay-send-card-head">
+              <div>
+                <div class="zay-send-title">Transfer Z-Coins to Creator / Friend</div>
+                <div class="zay-send-sub">Instant peer-to-peer coin transfer • Zero hidden fee</div>
+              </div>
+              <span class="zay-send-badge">P2P Instant</span>
+            </div>
+
+            <form class="settings-form" id="directSendCoinsForm">
+              <div class="section-label" style="margin-top:0;">Recipient (@username)</div>
+              <input type="text" id="sendCoinRecipientInput" placeholder="e.g. @aura.visuals" list="zayKnownUsersList" required />
+              <datalist id="zayKnownUsersList">
+                <option value="@aura.visuals"></option>
+                <option value="@velvet.motion"></option>
+                <option value="@echo.beats"></option>
+              </datalist>
+
+              <div class="section-label">Quick Coin Amounts</div>
+              <div class="zay-quick-coin-pills">
+                <button type="button" class="zay-coin-chip" data-quickcoins="50">+50</button>
+                <button type="button" class="zay-coin-chip" data-quickcoins="100">+100</button>
+                <button type="button" class="zay-coin-chip" data-quickcoins="250">+250</button>
+                <button type="button" class="zay-coin-chip" data-quickcoins="500">+500</button>
+                <button type="button" class="zay-coin-chip" data-quickcoins="1000">+1,000</button>
+              </div>
+
+              <div class="section-label">Coins Amount</div>
+              <input type="number" id="sendCoinAmountInput" min="1" step="1" placeholder="Enter Z-Coins to send (e.g. 100)" required />
+
+              <input type="text" id="sendCoinNoteInput" placeholder="Optional note (e.g. Great video!)" />
+
+              <button type="submit" class="zay-modern-send-btn full-w" id="submitSendCoinsBtn">
+                <span>◈ Send Z-Coins Now</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- PANE B: PAYMENT & TRANSACTION HISTORY -->
+        <div class="wallet-tab-pane" id="walletPane_history" style="display:none;">
+          <div class="section-label">Payment Orders</div>
+          <div class="tx-list" id="zayPaymentHistoryList"></div>
+          <div class="section-label">Z-Coins Ledger</div>
+          <div class="tx-list" id="txList"></div>
+        </div>
+
+        <!-- PANE C: CREATOR EARNINGS -->
+        <div class="wallet-tab-pane" id="walletPane_earnings" style="display:none;">
+          <div class="earnings-stats-grid">
+            <div class="earn-box">
+              <small>Live Gift Diamonds</small>
+              <strong id="creatorDiamondsDisplay">14,200 Diamonds</strong>
+            </div>
+            <div class="earn-box">
+              <small>Estimated Value</small>
+              <strong id="creatorEstUsd">$71.00</strong>
+            </div>
+            <div class="earn-box">
+              <small>Creator Fund RPM</small>
+              <strong id="creatorRpmDisplay">$1.85 / 1K views</strong>
+            </div>
+            <div class="earn-box">
+              <small>Revenue Share</small>
+              <strong>80% Creator</strong>
+            </div>
+          </div>
+
+          <div class="zay-convert-preview-bar" id="diamondConvertPreviewBar">
+            <span>Conversion Rate: 200 Diamonds = $1.00</span>
+            <span id="diamondConvertReadyBadge">Ready</span>
+          </div>
+
+          <div class="zay-studio-actions-row">
+            <button type="button" class="zay-studio-mini-btn" id="claimCreatorFundBtn">✨ Claim Views Bonus</button>
+            <button type="button" class="zay-studio-mini-btn" onclick="switchWalletTab('withdraw')">💸 Withdraw Cash</button>
+          </div>
+
+          <button type="button" class="glass-primary-btn full-w" id="convertDiamondsBtn">Convert Diamonds to Cash Balance</button>
+        </div>
+
+        <!-- PANE D: WITHDRAWALS -->
+        <div class="wallet-tab-pane" id="walletPane_withdraw" style="display:none;">
+          <form class="settings-form" id="withdrawForm">
+            <div class="section-label">Request Payout (Min $10)</div>
+            <select id="withdrawMethodSelect">
+              <option value="Bank Transfer •••• 9912">Bank Transfer •••• 9912</option>
+              <option value="Mobile Money (EVC / Zaad / eDahab)">Mobile Money (EVC / Zaad / eDahab)</option>
+              <option value="USDT (TRC20)">USDT (TRC20)</option>
+            </select>
+            <input type="number" id="withdrawAmountInput" min="10" step="0.01" placeholder="Amount in USD (e.g. 50)" required />
+            <button type="submit" class="glass-primary-btn">Withdraw Funds</button>
+          </form>
+          <div class="section-label">Withdrawal History</div>
+          <div class="tx-list" id="withdrawalHistoryList"></div>
+        </div>
+
+        <!-- PANE E: ADMIN PAYMENT DASHBOARD -->
+        <div class="wallet-tab-pane" id="walletPane_admin" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- MODAL 4: CAMERA, GALLERY & VIDEO EDITOR -->
+    <div class="glass-modal-backdrop" id="cameraModal">
+      <div class="glass-sheet tall-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span>Camera, Gallery & Video Editor</span>
+          <button class="glass-icon-close" data-close="cameraModal">&times;</button>
+        </div>
+        <div class="camera-stage">
+          <video id="liveCameraFeed" autoplay playsinline muted></video>
+          <div class="camera-placeholder" id="cameraPlaceholder">
+            <p>Tap "Camera" or pick from "Gallery"</p>
+          </div>
+          <div class="rec-indicator" id="recIndicator">REC 00:00</div>
+        </div>
+        <div class="camera-controls">
+          <button type="button" class="glass-action-pill" id="startCameraBtn">Camera</button>
+          <button type="button" class="record-shutter" id="recordBtn" aria-label="Record"></button>
+          <label class="glass-action-pill">
+            Gallery
+            <input type="file" id="galleryFileInput" accept="video/*,image/*" hidden />
+          </label>
+        </div>
+
+        <!-- VIDEO EDITOR CONTROLS -->
+        <div class="editor-panel">
+          <div class="editor-row">
+            <span>Filter</span>
+            <div class="filter-chips">
+              <button type="button" class="filter-chip active" data-filter="none">Normal</button>
+              <button type="button" class="filter-chip" data-filter="contrast(1.2) saturate(1.45)">Neon</button>
+              <button type="button" class="filter-chip" data-filter="hue-rotate(35deg) saturate(1.3)">Cyber</button>
+              <button type="button" class="filter-chip" data-filter="grayscale(1) contrast(1.25)">Noir</button>
+            </div>
+          </div>
+          <div class="editor-row">
+            <span>Trim: <b id="editorTrimLabel">100s</b></span>
+            <input type="range" id="editorTrimRange" min="5" max="100" value="100" style="accent-color:#ff2a9d;flex:1;" />
+            <select id="editorSpeedSelect" style="max-width:78px;padding:5px 8px;">
+              <option value="0.5x">0.5x</option>
+              <option value="1x" selected>1x</option>
+              <option value="1.5x">1.5x</option>
+              <option value="2x">2x</option>
+            </select>
+          </div>
+          <input type="text" id="editorStickerInput" placeholder="Overlay text badge (optional)..." />
+        </div>
+
+        <form class="create-form" id="publishPostForm">
+          <input type="text" id="postCaptionInput" placeholder="Write caption & #hashtags..." required />
+          <button type="submit" class="glass-primary-btn">Publish to Feed</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 5: LIVE STREAM & LIVE CHAT -->
+    <div class="glass-modal-backdrop" id="liveStreamModal">
+      <div class="glass-sheet full-sheet">
+        <div class="live-top-overlay">
+          <div class="live-host-pill">
+            <span class="live-dot">LIVE</span>
+            <span>@dj.velvet</span>
+            <span>&#128065; 1.8K</span>
+          </div>
+          <button class="glass-icon-close" data-close="liveStreamModal">&times;</button>
+        </div>
+
+        <div class="live-stage-visual">
+          <div class="live-aura-ring"></div>
+          <p class="live-topic">Midnight Neon Synth & 500 Gifts</p>
+        </div>
+
+        <div class="live-chat-box" id="liveChatBox"></div>
+
+        <form class="live-bottom-bar" id="liveChatForm">
+          <input type="text" id="liveChatInput" placeholder="Say something in Live chat..." required />
+          <button type="button" class="glass-circle-btn sm-btn" id="liveGiftBtn" aria-label="Send Gift">
+            <svg viewBox="0 0 24 24" class="icon-svg sm">
+              <polyline points="20 12 20 22 4 22 4 12" />
+              <rect x="2" y="7" width="20" height="5" />
+              <line x1="12" y1="22" x2="12" y2="7" />
+              <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
+              <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
+            </svg>
+          </button>
+          <button type="submit" class="glass-send-btn">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 6: DIRECT CHAT -->
+    <div class="glass-modal-backdrop" id="directChatModal">
+      <div class="glass-sheet full-sheet">
+        <div class="sheet-header">
+          <div class="zay-wa-header-left">
+            <button type="button" class="zay-wa-back-btn" data-close="directChatModal" aria-label="Back">&lsaquo;</button>
+            <div class="zay-wa-peer-avatar" id="chatPeerAvatar">AV</div>
+            <div class="zay-wa-peer-meta">
+              <strong id="chatPeerName">@aura.visuals</strong>
+              <small id="chatPeerStatusSub">online</small>
+            </div>
+          </div>
+          <div class="call-actions">
+            <button type="button" class="glass-circle-btn sm-btn" id="startAudioCallBtn" aria-label="Voice Call" onclick="ZaygramChatSecurity.startDirectCall('voice')">
+              <svg viewBox="0 0 24 24" class="icon-svg sm">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </button>
+            <button type="button" class="glass-circle-btn sm-btn" id="startVideoCallBtn" aria-label="Video Call" onclick="ZaygramChatSecurity.startDirectCall('video')">
+              <svg viewBox="0 0 24 24" class="icon-svg sm">
+                <polygon points="23 7 16 12 23 17 23 7" />
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+              </svg>
+            </button>
+            <div style="position:relative; display:inline-block;">
+              <button type="button" class="glass-circle-btn sm-btn" id="chatMoreDotsBtn" aria-label="Chat Options" onclick="ZaygramChatSecurity.toggleThreeDotMenu(event)">&#8942;</button>
+              <div id="chatThreeDotMenu" style="display:none; position:absolute; right:0; top:42px; min-width:168px; z-index:95; border-radius:16px; padding:6px; background:rgba(14,8,26,0.97); border:1px solid rgba(255,110,199,0.45); box-shadow:0 12px 30px rgba(0,0,0,0.65);">
+                <button type="button" class="glass-action-pill" style="width:100%; justify-content:flex-start; margin-bottom:4px; border:none; background:rgba(255,255,255,0.05);" onclick="ZaygramChatSecurity.hideThreeDotMenu(); ZaygramChatSecurity.toggleChatLock();">🔐 Chat Lock</button>
+                <button type="button" class="glass-action-pill" style="width:100%; justify-content:flex-start; margin-bottom:4px; border:none; background:rgba(255,255,255,0.05);" onclick="ZaygramChatSecurity.hideThreeDotMenu(); ZaygramChatSecurity.blockCurrentPeer();">🚫 Block User</button>
+                <button type="button" class="glass-action-pill" style="width:100%; justify-content:flex-start; border:none; background:rgba(255,255,255,0.05);" onclick="ZaygramChatSecurity.hideThreeDotMenu(); ZaygramChatSecurity.reportCurrentPeer();">🚩 Report User</button>
+              </div>
+            </div>
+            <button class="glass-icon-close" data-close="directChatModal">&times;</button>
+          </div>
+        </div>
+
+        <div class="dm-messages" id="dmMessages"></div>
+
+        <div id="chatStickerGifDrawer" class="sticker-gif-drawer" style="display:none;"></div>
+
+        <form class="zay-wa-bottom-bar" id="dmForm">
+          <button type="button" class="zay-wa-plus-btn" title="Attach Media & Video" onclick="ZaygramChatSecurity.toggleMediaDrawer('gif')">+</button>
+          <div class="zay-wa-input-pill">
+            <input type="text" id="dmInput" placeholder="Message" oninput="ZaygramChatSecurity.notifyTyping()" required />
+            <button type="button" class="zay-wa-inline-icon-btn" title="Emoji" onclick="ZaygramChatSecurity.toggleMediaDrawer('sticker')">😊</button>
+            <label class="zay-wa-inline-icon-btn" title="Camera / Photo / Video" style="cursor:pointer;">
+              📷
+              <input type="file" accept="image/*,video/*" capture="environment" style="display:none;" onchange="ZaygramChatSecurity.handleAttachmentSelect(this, 'video')" />
+            </label>
+          </div>
+          <button type="button" class="zay-wa-right-circle" id="dmInlineMicBtn" title="Voice Note" onclick="ZaygramChatSecurity.toggleVoiceRecording()">🎤</button>
+          <button type="submit" class="zay-wa-right-circle" title="Send" style="width:auto; padding:0 13px; border-radius:999px; font-size:12px;">Send</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 7: VOICE / VIDEO CALL -->
+    <div class="glass-modal-backdrop" id="callOverlayModal">
+      <div class="glass-sheet full-sheet call-screen">
+        <div class="call-badge" id="callTypeLabel">VIDEO CALL</div>
+        <div class="call-avatar-pulse">
+          <div class="call-avatar-inner" id="callPeerInitials">AV</div>
+        </div>
+        <h3 id="callPeerTitle">@aura.visuals</h3>
+        <p id="callTimerText">Connecting...</p>
+        <div class="call-controls-bar">
+          <button class="glass-circle-btn" aria-label="Mute">
+            <svg viewBox="0 0 24 24" class="icon-svg"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          </button>
+          <button class="end-call-btn" id="endCallBtn">End</button>
+          <button class="glass-circle-btn" aria-label="Camera">
+            <svg viewBox="0 0 24 24" class="icon-svg"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 8: NOTIFICATIONS -->
+    <div class="glass-modal-backdrop" id="notificationsModal">
+      <div class="glass-sheet tall-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span>Notifications</span>
+          <button class="glass-icon-close" data-close="notificationsModal">&times;</button>
+        </div>
+        <div class="tx-list" id="notificationsList"></div>
+      </div>
+    </div>
+
+    <!-- MODAL 9: FOLLOWERS & FOLLOWING -->
+    <div class="glass-modal-backdrop" id="followListModal">
+      <div class="glass-sheet tall-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span id="followModalTitle">Followers</span>
+          <button class="glass-icon-close" data-close="followListModal">&times;</button>
+        </div>
+        <div class="tx-list" id="followListContainer"></div>
+      </div>
+    </div>
+
+    <!-- MODAL 10: ADMIN DASHBOARD & SECURITY -->
+    <div class="glass-modal-backdrop" id="adminModal">
+      <div class="glass-sheet tall-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span>Admin Dashboard & Security</span>
+          <button class="glass-icon-close" data-close="adminModal">&times;</button>
+        </div>
+
+        <div class="admin-kpi-grid">
+          <div class="admin-kpi"><strong id="adminTotalUsers">4</strong><span>Users</span></div>
+          <div class="admin-kpi"><strong id="adminTotalVideos">3</strong><span>Videos</span></div>
+          <div class="admin-kpi"><strong id="adminTotalCoins">2.5K</strong><span>Coins</span></div>
+        </div>
+
+        <div class="section-label">Security Controls</div>
+        <div class="settings-toggles">
+          <label class="toggle-row">
+            <span>Two-Factor Authentication (2FA)</span>
+            <input type="checkbox" id="sec2faToggle" checked />
+          </label>
+          <label class="toggle-row">
+            <span>AI Anti-Spam & Bot Shield</span>
+            <input type="checkbox" id="secSpamToggle" checked />
+          </label>
+        </div>
+
+        <div class="section-label">User Moderation</div>
+        <div class="tx-list" id="adminUsersList"></div>
+
+        <div class="section-label">Security Audit Logs</div>
+        <div class="tx-list" id="adminAuditList"></div>
+      </div>
+    </div>
+
+    <!-- MODAL 11: SETTINGS & DATABASE -->
+    <div class="glass-modal-backdrop" id="settingsModal">
+      <div class="glass-sheet tall-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span>Account & Settings</span>
+          <button class="glass-icon-close" data-close="settingsModal">&times;</button>
+        </div>
+
+        <form class="settings-form" id="accountForm">
+          <div class="section-label">Account Details</div>
+          <input type="text" id="editHandleInput" value="@neon.creator" placeholder="Username" />
+          <input type="text" id="editBioInput" value="Digital creator • Live streamer • Glass aesthetic" placeholder="Bio" />
+          <button type="submit" class="glass-primary-btn">Save Account</button>
+        </form>
+
+        <div class="section-label">Firebase Cloud Database</div>
+        <form class="settings-form" id="firebaseConnectForm">
+          <input type="text" id="fbDatabaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+          <button type="submit" class="glass-action-pill accent">Connect Firebase Database</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL 12: LOGIN, SIGN UP & FORGOT PASSWORD -->
+    <div class="glass-modal-backdrop center-modal" id="authModal">
+      <div class="auth-card">
+        <div class="sheet-header">
+          <span>PulseVibe Account</span>
+          <button class="glass-icon-close" data-close="authModal">&times;</button>
+        </div>
+
+        <div class="modal-seg-tabs">
+          <button type="button" class="seg-tab active" data-authmode="login">Log In</button>
+          <button type="button" class="seg-tab" data-authmode="signup">Sign Up</button>
+        </div>
+
+        <!-- LOGIN PANE -->
+        <div id="authLoginPane">
+          <form class="settings-form" id="loginForm">
+            <input type="text" id="loginIdentityInput" placeholder="Username or Email" required />
+            <input type="password" id="loginPasswordInput" placeholder="Password" required />
+            <button type="submit" class="glass-primary-btn">Log In</button>
+            <button type="button" class="glass-action-pill" id="openForgotBtn">Forgot Password?</button>
+          </form>
+        </div>
+
+        <!-- SIGN UP PANE -->
+        <div id="authSignupPane" style="display:none;">
+          <form class="settings-form" id="signupForm">
+            <input type="text" id="signupHandleInput" placeholder="Username (e.g. @nova)" required />
+            <input type="email" id="signupEmailInput" placeholder="Email address" required />
+            <input type="password" id="signupPasswordInput" placeholder="Create password (min 6 chars)" minlength="6" required />
+            <button type="submit" class="glass-primary-btn">Create Account</button>
+          </form>
+        </div>
+
+        <!-- FORGOT PASSWORD PANE -->
+        <div id="authForgotPane" style="display:none;">
+          <form class="settings-form" id="forgotPasswordForm">
+            <input type="text" id="forgotIdentityInput" placeholder="Registered Username or Email" required />
+            <input type="password" id="forgotNewPassInput" placeholder="New password (min 6 chars)" minlength="6" required />
+            <button type="submit" class="glass-primary-btn">Reset Password</button>
+            <button type="button" class="glass-action-pill" id="backToLoginBtn">Back to Log In</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL: ZAYGRAM STATUS COMPOSER (Photo, Video, Text, Music, Camera, Gallery) -->
+    <div class="glass-modal-backdrop" id="statusComposerModal">
+      <div class="glass-sheet tall-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span>Create ZAYGRAM Status</span>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <button type="button" class="glass-pill-mini" onclick="ZaygramStatus.openPrivacyAndArchiveModal()">Privacy & Archive</button>
+            <button class="glass-icon-close" data-close="statusComposerModal">&times;</button>
+          </div>
+        </div>
+
+        <div class="modal-seg-tabs">
+          <button type="button" class="seg-tab active" data-stype="photo" onclick="ZaygramStatus.setComposerType('photo')">Photo</button>
+          <button type="button" class="seg-tab" data-stype="video" onclick="ZaygramStatus.setComposerType('video')">Video</button>
+          <button type="button" class="seg-tab" data-stype="text" onclick="ZaygramStatus.setComposerType('text')">Text</button>
+          <button type="button" class="seg-tab" data-stype="music" onclick="ZaygramStatus.setComposerType('music')">Music</button>
+        </div>
+
+        <div class="status-preview-box" id="statusComposerPreview"></div>
+
+        <form onsubmit="ZaygramStatus.publishStatus(event)">
+          <!-- Camera & Gallery Upload -->
+          <div id="statusMediaUploadRow">
+            <div style="display:flex; gap:8px; margin-bottom:8px;">
+              <label class="glass-action-pill accent" style="flex:1; text-align:center; cursor:pointer;">
+                📷 Camera
+                <input type="file" accept="image/*,video/*" capture="environment" style="display:none;" onchange="ZaygramStatus.handleMediaFileSelect(this)" />
+              </label>
+              <label class="glass-action-pill" style="flex:1; text-align:center; cursor:pointer;">
+                🖼 Gallery
+                <input type="file" accept="image/*,video/*" style="display:none;" onchange="ZaygramStatus.handleMediaFileSelect(this)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Text Status Input -->
+          <div id="statusTextConfigRow" style="display:none;">
+            <textarea id="statusTextContentInput" rows="3" class="zay-input" placeholder="What's on your mind?"></textarea>
+          </div>
+
+          <!-- Music Status Input -->
+          <div id="statusMusicConfigRow" style="display:none;">
+            <input type="text" id="statusMusicTitleInput" class="zay-input" placeholder="Song Title (e.g. Mogadishu Nights)" />
+            <input type="text" id="statusMusicArtistInput" class="zay-input" placeholder="Artist Name" />
+          </div>
+
+          <div class="section-label">Background Theme</div>
+          <div class="gradient-swatches" id="statusGradientSwatches"></div>
+
+          <div class="section-label">Stickers & Emojis</div>
+          <div class="sticker-picker-row" id="statusStickerPicker"></div>
+
+          <input type="text" id="statusCaptionInput" class="zay-input" placeholder="Add caption or emojis..." />
+          <div style="display:flex; gap:8px;">
+            <input type="text" id="statusLocationInput" class="zay-input" placeholder="📍 Location (e.g. Mogadishu)" />
+            <input type="url" id="statusLinkInput" class="zay-input" placeholder="🔗 Link (https://...)" />
+          </div>
+
+          <select id="statusPrivacySelect" class="zay-input">
+            <option value="everyone">Privacy: Everyone</option>
+            <option value="followers">Privacy: Followers Only</option>
+            <option value="selected">Privacy: Selected People</option>
+            <option value="except">Privacy: Hide From Selected</option>
+          </select>
+
+          <button type="submit" class="glass-primary-btn full-w">Share to My Status (24h)</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- FULL-SCREEN STATUS VIEWER -->
+    <div class="status-viewer-overlay" id="zayStatusViewer">
+      <div class="status-progress-bars" id="statusProgressBars"></div>
+      <div class="status-viewer-header" id="statusViewerHeader"></div>
+
+      <div class="status-stage" onmousedown="ZaygramStatus.togglePause()" ontouchstart="ZaygramStatus.togglePause()">
+        <div class="status-tap-left" onclick="event.stopPropagation(); ZaygramStatus.prevSlide()"></div>
+        <div class="status-tap-right" onclick="event.stopPropagation(); ZaygramStatus.nextSlide()"></div>
+        <div id="statusStageContent" style="width:100%; height:100%;"></div>
+        <div class="status-overlays-layer" id="statusOverlaysLayer"></div>
+      </div>
+
+      <div class="status-viewer-footer" id="statusViewerFooter">
+        <div class="status-quick-reactions">
+          <button type="button" class="status-react-btn" onclick="ZaygramStatus.sendReaction('love')">❤️</button>
+          <button type="button" class="status-react-btn" onclick="ZaygramStatus.sendReaction('funny')">😂</button>
+          <button type="button" class="status-react-btn" onclick="ZaygramStatus.sendReaction('fire')">🔥</button>
+          <button type="button" class="status-react-btn" onclick="ZaygramStatus.sendReaction('heart_eyes')">😍</button>
+          <button type="button" class="status-react-btn" onclick="ZaygramStatus.sendReaction('like')">👍</button>
+          <button type="button" class="status-react-btn" onclick="ZaygramStatus.shareCurrentStatus()">↗️</button>
+        </div>
+        <form class="status-reply-row" onsubmit="ZaygramStatus.sendReply(event)">
+          <input type="text" id="statusReplyInput" class="status-reply-input" placeholder="Reply privately to status..." />
+          <button type="submit" class="glass-circle-btn sm-btn" aria-label="Send Reply">➤</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: STATUS VIEWERS LIST -->
+    <div class="glass-modal-backdrop" id="statusViewersModal">
+      <div class="glass-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span>Status Viewers & Reactions</span>
+          <button class="glass-icon-close" data-close="statusViewersModal">&times;</button>
+        </div>
+        <div class="tx-list" id="statusViewersListBody"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: STATUS PRIVACY & 24H ARCHIVE -->
+    <div class="glass-modal-backdrop" id="statusPrivacyArchiveModal">
+      <div class="glass-sheet tall-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span>Status Privacy & 24h Archive</span>
+          <button class="glass-icon-close" data-close="statusPrivacyArchiveModal">&times;</button>
+        </div>
+
+        <form onsubmit="ZaygramStatus.savePrivacySettings(event)">
+          <div class="section-label">Who Can See My Status</div>
+          <select id="privacyDefaultSelect" class="zay-input">
+            <option value="everyone">Everyone</option>
+            <option value="followers">Followers Only</option>
+            <option value="selected">Selected People Only</option>
+            <option value="except">Hide Status From Specific People</option>
+          </select>
+
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin:8px 0;">
+            <input type="checkbox" id="privacyAutoArchiveChk" checked />
+            Automatically archive statuses after 24 hours
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin:8px 0;">
+            <input type="checkbox" id="privacyAllowRepliesChk" checked />
+            Allow private message replies to my status
+          </label>
+
+          <button type="submit" class="glass-primary-btn full-w">Save Privacy Settings</button>
+        </form>
+
+        <div class="section-label" style="margin-top:14px;">My Status Archive (24h History)</div>
+        <div class="tx-list" id="statusArchiveGrid"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: CHAT PRIVACY, BLOCK, REPORT & MESSAGE REQUESTS -->
+    <div class="glass-modal-backdrop" id="chatPrivacySecurityModal">
+      <div class="glass-sheet tall-sheet">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+          <span>Chat Privacy & Security</span>
+          <button class="glass-icon-close" data-close="chatPrivacySecurityModal">&times;</button>
+        </div>
+
+        <form onsubmit="ZaygramChatSecurity.saveChatPrivacy(event)">
+          <div class="section-label">Who Can Message You</div>
+          <select id="chatWhoCanMsgSelect" class="zay-input">
+            <option value="everyone">Everyone (Non-followers go to Message Requests)</option>
+            <option value="followers">Followers Only</option>
+            <option value="nobody">Nobody</option>
+          </select>
+
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin:8px 0;">
+            <input type="checkbox" id="chatShowOnlineChk" checked />
+            Show Online / Active Status
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; margin:8px 0;">
+            <input type="checkbox" id="chatShowLastSeenChk" checked />
+            Show Last Seen
+          </label>
+
+          <button type="submit" class="glass-primary-btn full-w">Save Chat Privacy</button>
+        </form>
+
+                <div class="section-label" style="margin-top:14px;">Cloud Realtime Sync (Supabase)</div>
+        <div class="settings-form" style="margin-bottom:10px;">
+          <input type="url" id="zaySupaUrlInput" placeholder="https://YOUR-PROJECT.supabase.co" />
+          <input type="text" id="zaySupaKeyInput" placeholder="Supabase Anon Public Key" />
+          <button type="button" class="glass-action-pill full-w" onclick="ZaygramRealtimeHub.setCredentials(document.getElementById('zaySupaUrlInput').value, document.getElementById('zaySupaKeyInput').value); showToast('Realtime Cloud settings updated');">Connect Cloud Realtime</button>
+        </div>
+
+        <div class="section-label" style="margin-top:14px;">Blocked Users</div>
+        <div class="tx-list" id="chatBlockedUsersList"></div>
+      </div>
+    </div>
+
+    <div class="glass-toast" id="toast"></div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+const DB_STORAGE_KEY = "pulsevibe_db_v3";
+const FB_URL_KEY = "pulsevibe_firebase_url";
+
+const PulseDB = {
+  firebaseDb: null,
+  isCloudConnected: false,
+
+  init(defaultState) {
+    const savedUrl = localStorage.getItem(FB_URL_KEY);
+    if (savedUrl) {
+      this.connectFirebase(savedUrl);
+    }
+
+    const raw = localStorage.getItem(DB_STORAGE_KEY);
+    if (!raw) {
+      this.saveAll(defaultState);
+      return defaultState;
+    }
+    try {
+      const parsed = JSON.parse(raw);
+      return { ...defaultState, ...parsed };
+    } catch (e) {
+      return defaultState;
+    }
+  },
+
+  connectFirebase(databaseURL) {
+    if (!databaseURL || typeof firebase === "undefined") return false;
+    try {
+      if (!firebase.apps.length) {
+        firebase.initializeApp({ databaseURL });
+      }
+      this.firebaseDb = firebase.database();
+      this.isCloudConnected = true;
+      localStorage.setItem(FB_URL_KEY, databaseURL);
+
+      const badge = document.getElementById("dbStatusBadge");
+      if (badge) badge.textContent = "Cloud DB Live";
+      return true;
+    } catch (err) {
+      console.warn("Firebase connection failed, using local DB:", err);
+      return false;
+    }
+  },
+
+  saveAll(state) {
+    const cleanVideos = state.videos.map(v => ({
+      ...v,
+      mediaUrl: v.mediaUrl && v.mediaUrl.startsWith("blob:") ? null : v.mediaUrl
+    }));
+
+    const payload = {
+      videos: cleanVideos,
+      coinBalance: state.coinBalance,
+      creatorDiamonds: state.creatorDiamonds,
+      cashBalance: state.cashBalance,
+      transactions: state.transactions,
+      withdrawals: state.withdrawals,
+      chatThreads: state.chatThreads,
+      notifications: state.notifications,
+      users: state.users,
+      currentUser: state.currentUser,
+      profileHandle: state.profileHandle,
+      profileBio: state.profileBio,
+      securitySettings: state.securitySettings,
+      auditLogs: state.auditLogs
+    };
+
+    localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(payload));
+
+    if (this.isCloudConnected && this.firebaseDb) {
+      this.firebaseDb.ref("pulsevibe_state_v3").set(payload).catch(() => {});
+    }
+  },
+
+  listenCloudUpdates(onRemoteUpdate) {
+    if (!this.isCloudConnected || !this.firebaseDb) return;
+    this.firebaseDb.ref("pulsevibe_state_v3").on("value", (snapshot) => {
+      const val = snapshot.val();
+      if (val && typeof onRemoteUpdate === "function") {
+        onRemoteUpdate(val);
+      }
+    });
+  }
+};
+
+
+const INITIAL_VIDEOS = [
+  {
+    id: "v1",
+    category: "foryou",
+    user: "@aura.visuals",
+    initials: "AV",
+    caption: "Midnight neon glass reflections #foryou #cyberpunk #pinkpurple",
+    sound: "Synthwave Drift — Luna",
+    gradient: "radial-gradient(circle at 75% 25%, #ff2a9d 0%, #5b189a 48%, #07050a 95%)",
+    filterCss: "none",
+    sticker: "",
+    likesCount: 1240,
+    sharesCount: 312,
+    liked: false,
+    saved: false,
+    locked: false,
+    following: false,
+    comments: [
+      { user: "@kaizen", text: "Love the pink & purple glass buttons!" },
+      { user: "@mira.x", text: "Cleanest interface ever." }
+    ]
+  },
+  {
+    id: "v2",
+    category: "foryou",
+    user: "@velvet.motion",
+    initials: "VM",
+    caption: "Slow shutter light trails after midnight #aesthetic #following",
+    sound: "Velvet Horizon — Kairo",
+    gradient: "radial-gradient(circle at 25% 35%, #9b30ff 0%, #b81466 52%, #07050a 95%)",
+    filterCss: "contrast(1.15) saturate(1.25)",
+    sticker: "NIGHT MODE",
+    likesCount: 3890,
+    sharesCount: 740,
+    liked: true,
+    saved: false,
+    locked: false,
+    following: true,
+    comments: [{ user: "@nova", text: "Need this track on repeat!" }]
+  },
+  {
+    id: "v3",
+    category: "following",
+    user: "@echo.beats",
+    initials: "EB",
+    caption: "Live synth session in the studio #producer #beats #live",
+    sound: "Sub Bass 808 — Echo Beats",
+    gradient: "radial-gradient(circle at 65% 60%, #d91e85 0%, #3c096c 55%, #07050a 95%)",
+    filterCss: "hue-rotate(-12deg) saturate(1.3)",
+    sticker: "",
+    likesCount: 920,
+    sharesCount: 185,
+    liked: false,
+    saved: true,
+    locked: false,
+    following: true,
+    comments: [{ user: "@zara", text: "Drop the full beat!" }]
+  }
+];
+
+// Generate 500 distinct Live Gifts across 5 tiers
+const GIFT_ITEMS = (() => {
+  const categories = ["Classic", "Neon", "Luxury", "VIP", "Cosmic"];
+  const templates = [
+    ["&#127801;", "Neon Rose", 10],
+    ["&#128150;", "Pulse Heart", 15],
+    ["&#128293;", "Cyber Flame", 25],
+    ["&#128142;", "Pink Diamond", 50],
+    ["&#127911;", "Synth Headphones", 100],
+    ["&#128081;", "Velvet Crown", 250],
+    ["&#128640;", "Galaxy Rocket", 500],
+    ["&#127950;", "Neon Supercar", 1200],
+    ["&#127984;", "Obsidian Castle", 3000],
+    ["&#127756;", "Supernova Universe", 5000]
+  ];
+  const adjectives = [
+    "Velvet", "Cyber", "Crystal", "Obsidian", "Electric",
+    "Midnight", "Astral", "Royal", "Hyper", "Prism",
+    "Radiant", "Phantom", "Aurora", "Mirage", "Nova",
+    "Eclipse", "Vortex", "Starlight", "Ruby", "Amethyst",
+    "Plasma", "Sonic", "Luxe", "Mystic", "Zenith",
+    "Solar", "Lunar", "Chrome", "Sapphire", "Onyx",
+    "Diamond", "Magenta", "Violet", "Infinite", "Celestial",
+    "Holo", "Neon", "Pulse", "Dream", "Imperial",
+    "Titan", "Omega", "Ultra", "Supreme", "Miracle",
+    "Golden", "Cosmic", "Ethereal", "legendary", "Apex"
+  ];
+  const list = [];
+  let idx = 1;
+  for (let a = 0; a < adjectives.length; a++) {
+    for (let t = 0; t < templates.length; t++) {
+      const [emoji, baseName, baseCoins] = templates[t];
+      const cat = categories[Math.floor(t / 2)];
+      const coins = baseCoins + (a * 5);
+      list.push({
+        id: "g" + idx,
+        emoji,
+        name: `${adjectives[a]} ${baseName}`,
+        category: cat,
+        coins
+      });
+      idx++;
+    }
+  }
+  return list; // Exactly 500 gifts
+})();
+
+const COIN_PACKAGES = [
+  { coins: 100, price: "$1.29" },
+  { coins: 500, price: "$5.99" },
+  { coins: 1200, price: "$12.99" },
+  { coins: 2500, price: "$24.99" },
+  { coins: 5000, price: "$49.99" },
+  { coins: 10000, price: "$94.99" }
+];
+
+const INITIAL_THREADS = [
+  {
+    id: "c1",
+    user: "@aura.visuals",
+    initials: "AV",
+    lastMsg: "Let's go Live tonight at 9!",
+    messages: [
+      { from: "them", text: "Hey! Saw your latest reel." },
+      { from: "me", text: "Thanks! The new glass UI feels super smooth." },
+      { from: "them", text: "Let's go Live tonight at 9!" }
+    ]
+  },
+  {
+    id: "c2",
+    user: "@velvet.motion",
+    initials: "VM",
+    lastMsg: "Sent you 50 gift coins!",
+    messages: [{ from: "them", text: "Sent you 50 gift coins!" }]
+  },
+  {
+    id: "c3",
+    user: "@echo.beats",
+    initials: "EB",
+    lastMsg: "Ready for a quick video call?",
+    messages: [{ from: "them", text: "Ready for a quick video call?" }]
+  }
+];
+
+const INITIAL_NOTIFICATIONS = [
+  { id: "n1", type: "gift", text: "@velvet.motion sent you a Pink Diamond (50 coins)", time: "2m ago", unread: true },
+  { id: "n2", type: "follow", text: "@aura.visuals started following you", time: "14m ago", unread: true },
+  { id: "n3", type: "like", text: "@kaizen liked your Midnight Neon reel", time: "1h ago", unread: false },
+  { id: "n4", type: "system", text: "Security Check: 2FA & Session Lock active", time: "3h ago", unread: false }
+];
+
+const INITIAL_USERS = [
+  { handle: "@neon.creator", email: "creator@pulsevibe.app", password: "password123", role: "Admin", status: "Active", followers: 24800, following: 148 },
+  { handle: "@aura.visuals", email: "aura@pulsevibe.app", password: "password123", role: "Creator", status: "Active", followers: 18400, following: 210 },
+  { handle: "@velvet.motion", email: "velvet@pulsevibe.app", password: "password123", role: "Creator", status: "Active", followers: 52100, following: 95 },
+  { handle: "@echo.beats", email: "echo@pulsevibe.app", password: "password123", role: "Creator", status: "Active", followers: 9300, following: 312 }
+];
+
+const DEFAULT_STATE = {
+  videos: INITIAL_VIDEOS,
+  coinBalance: 2450,
+  creatorDiamonds: 14200,
+  cashBalance: 184.50,
+  transactions: [
+    { label: "Top Up (+1,000 Coins)", amount: "+1,000" },
+    { label: "Gift to @aura.visuals", amount: "-50" }
+  ],
+  withdrawals: [
+    { method: "Bank Transfer •••• 9912", amount: "$120.00", status: "Completed" }
+  ],
+  chatThreads: INITIAL_THREADS,
+  notifications: INITIAL_NOTIFICATIONS,
+  users: INITIAL_USERS,
+  currentUser: { handle: "@neon.creator", email: "creator@pulsevibe.app", role: "Admin" },
+  profileHandle: "@neon.creator",
+  profileBio: "Digital creator • Live streamer • Glass aesthetic",
+  securitySettings: {
+    twoFactor: true,
+    antiSpamFilter: true,
+    sessionLock: false
+  },
+  auditLogs: [
+    { event: "Admin login verified (@neon.creator)", time: "Just now" },
+    { event: "500 Live Gifts catalog initialized", time: "Today" },
+    { event: "Payout gateway encrypted (TLS 1.3)", time: "Today" }
+  ]
+};
+
+const hydrated = PulseDB.init(DEFAULT_STATE);
+
+const AppState = {
+  ...hydrated,
+  activeTab: "foryou",
+  activeCommentVideoId: null,
+  activeChatId: "c1",
+  selectedPaymentMethod: "Visa •••• 4821",
+  profileSubTab: "videos",
+  giftCategory: "All",
+  giftSearch: "",
+  editorFilter: "none",
+  editorSpeed: "1x",
+  editorTrim: 100,
+  editorSticker: ""
+};
+
+
+const videoFeed = document.getElementById("videoFeed");
+
+function formatNum(n) {
+  if (n >= 1000) return (n / 1000).toFixed(1) + "K";
+  return String(n);
+}
+
+function renderFeed() {
+  const list = AppState.activeTab === "following"
+    ? AppState.videos.filter(v => v.following || v.category === "following")
+    : AppState.videos;
+
+  if (!list.length) {
+    videoFeed.innerHTML = `<div style="height:100%;display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-size:14px;">No videos in this feed yet.</div>`;
+    return;
+  }
+
+  videoFeed.innerHTML = list.map(v => `
+    <article class="video-slide" data-id="${v.id}">
+      ${v.mediaUrl
+        ? (v.mediaType === "video"
+            ? `<video class="video-media" style="filter:${v.filterCss || 'none'}" src="${v.mediaUrl}" autoplay loop muted playsinline></video>`
+            : `<img class="video-media" style="filter:${v.filterCss || 'none'}" src="${v.mediaUrl}" alt="Post" />`)
+        : `<div class="video-canvas-bg" style="background:${v.gradient};filter:${v.filterCss || 'none'}"></div>`
+      }
+      <div class="video-vignette"></div>
+      ${v.sticker ? `<div class="video-sticker-overlay">${v.sticker}</div>` : ``}
+
+      <div class="glass-action-rail">
+        <div class="rail-avatar-wrap" data-action="follow" data-id="${v.id}">
+          <div class="rail-avatar">${v.initials}</div>
+          ${!v.following ? `<span class="follow-dot">+</span>` : ``}
+        </div>
+
+        <div class="rail-item">
+          <button class="rail-btn ${v.liked ? "liked" : ""}" data-action="like" data-id="${v.id}" aria-label="Like">
+            <svg viewBox="0 0 24 24" class="icon-svg"><path d="M12 20.5s-7.5-4.8-7.5-10.2A4.3 4.3 0 0 1 8.8 6c1.5 0 2.6.8 3.2 1.8C12.6 6.8 13.7 6 15.2 6a4.3 4.3 0 0 1 4.3 4.3c0 5.4-7.5 10.2-7.5 10.2z"/></svg>
+          </button>
+          <span class="rail-count">${formatNum(v.likesCount || 0)}</span>
+        </div>
+
+        <div class="rail-item">
+          <button class="rail-btn" data-action="comment" data-id="${v.id}" aria-label="Comment">
+            <svg viewBox="0 0 24 24" class="icon-svg"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </button>
+          <span class="rail-count">${v.comments.length}</span>
+        </div>
+
+        <div class="rail-item">
+          <button class="rail-btn ${v.saved ? "saved" : ""}" data-action="save" data-id="${v.id}" aria-label="Save">
+            <svg viewBox="0 0 24 24" class="icon-svg"><path d="M6 4h12a1 1 0 0 1 1 1v15l-7-4-7 4V5a1 1 0 0 1 1-1z"/></svg>
+          </button>
+        </div>
+
+        <div class="rail-item">
+          <button class="rail-btn ${v.locked ? "locked" : ""}" data-action="lock" data-id="${v.id}" aria-label="Lock">
+            <svg viewBox="0 0 24 24" class="icon-svg"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+          </button>
+        </div>
+
+        <div class="rail-item">
+          <button class="rail-btn" data-action="gift" data-id="${v.id}" aria-label="Gift">
+            <svg viewBox="0 0 24 24" class="icon-svg"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+          </button>
+        </div>
+
+        <div class="rail-item">
+          <button class="rail-btn" data-action="share" data-id="${v.id}" aria-label="Share">
+            <svg viewBox="0 0 24 24" class="icon-svg"><path d="M4 17v-1a7 7 0 0 1 7-7h7"/><polyline points="14 5 18 9 14 13"/></svg>
+          </button>
+          <span class="rail-count">${formatNum(v.sharesCount || 0)}</span>
+        </div>
+      </div>
+
+      <div class="video-meta">
+        <div class="meta-user">${v.user} ${v.locked ? `<span class="glass-chip-badge" style="font-size:10px;padding:2px 7px;">Locked</span>` : ``}</div>
+        <p class="meta-caption">${v.caption}</p>
+        <div class="meta-sound"><span>&#9835;</span><span>${v.sound}</span></div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function openComments(id) {
+  AppState.activeCommentVideoId = id;
+  const v = AppState.videos.find(x => x.id === id);
+  document.getElementById("commentHeaderCount").textContent = `Comments (${v.comments.length})`;
+  document.getElementById("commentsList").innerHTML = v.comments.length
+    ? v.comments.map(c => `<div class="comment-bubble"><strong>${c.user}</strong>${c.text}</div>`).join("")
+    : `<div class="comment-bubble">No comments yet.</div>`;
+  openModal("commentsDrawer");
+}
+
+function renderDiscover(q = "") {
+  const tags = ["#ForYou", "#Following", "#LiveStream", "#GlassUI", "#500Gifts", "#Music", "#Creators"];
+  document.getElementById("trendingTags").innerHTML = tags.map(t => `<button class="tag-chip" data-tag="${t.replace('#','')}">${t}</button>`).join("");
+  const query = q.toLowerCase();
+  const filtered = AppState.videos.filter(v =>
+    v.user.toLowerCase().includes(query) ||
+    v.caption.toLowerCase().includes(query) ||
+    v.sound.toLowerCase().includes(query)
+  );
+  document.getElementById("discoverGrid").innerHTML = filtered.map(v => `
+    <div class="grid-tile" data-jump-video="${v.id}" style="background:${v.gradient}">
+      <span>${v.user}</span>
+      <small style="color:#ff85cb;font-size:10px;">&#9829; ${formatNum(v.likesCount || 0)}</small>
+    </div>
+  `).join("");
+}
+
+function renderProfile() {
+  const me = AppState.users.find(u => u.handle === AppState.profileHandle) || AppState.users[0];
+  document.getElementById("profileDisplayName").textContent = AppState.profileHandle;
+  document.getElementById("profileBioText").textContent = AppState.profileBio;
+  document.getElementById("profileAvatarInitials").textContent = AppState.profileHandle.replace("@", "").slice(0, 2).toUpperCase();
+  document.getElementById("statFollowingCount").textContent = formatNum(me ? me.following : 148);
+  document.getElementById("statFollowersCount").textContent = formatNum(me ? me.followers : 24800);
+  const totalLikes = AppState.videos.reduce((acc, v) => acc + (v.likesCount || 0), 0);
+  document.getElementById("statLikesCount").textContent = formatNum(totalLikes);
+
+  let list = AppState.videos;
+  if (AppState.profileSubTab === "liked") list = AppState.videos.filter(v => v.liked);
+  if (AppState.profileSubTab === "saved") list = AppState.videos.filter(v => v.saved);
+  if (AppState.profileSubTab === "locked") list = AppState.videos.filter(v => v.locked);
+
+  document.getElementById("profileGrid").innerHTML = list.length
+    ? list.map(v => `<div class="grid-tile" style="background:${v.gradient}"><span>${v.user}</span></div>`).join("")
+    : `<div style="grid-column:span 3;text-align:center;color:var(--text-muted);padding:24px;font-size:12.5px;">No videos in this tab.</div>`;
+}
+
+
+function syncCoins() {
+  document.getElementById("headerCoinBalance").textContent = AppState.coinBalance.toLocaleString();
+  document.getElementById("giftModalBalance").textContent = AppState.coinBalance.toLocaleString();
+  document.getElementById("walletCoinDisplay").textContent = `${AppState.coinBalance.toLocaleString()} Coins`;
+  document.getElementById("cashBalanceDisplay").textContent = `$${Number(AppState.cashBalance).toFixed(2)}`;
+  document.getElementById("creatorDiamondsDisplay").textContent = `${AppState.creatorDiamonds.toLocaleString()} Diamonds`;
+  document.getElementById("creatorEstUsd").textContent = `$${(AppState.creatorDiamonds * 0.005).toFixed(2)}`;
+}
+
+function renderGiftCatalog() {
+  const cats = ["All", "Classic", "Neon", "Luxury", "VIP", "Cosmic"];
+  document.getElementById("giftCategoryBar").innerHTML = cats.map(c => `
+    <button type="button" class="gift-cat-btn ${AppState.giftCategory === c ? "active" : ""}" data-gcat="${c}">${c}</button>
+  `).join("");
+
+  const q = AppState.giftSearch.toLowerCase();
+  const filtered = GIFT_ITEMS.filter(g => {
+    const matchCat = AppState.giftCategory === "All" || g.category === AppState.giftCategory;
+    const matchText = !q || g.name.toLowerCase().includes(q) || String(g.coins).includes(q);
+    return matchCat && matchText;
+  });
+
+  document.getElementById("giftCountBadge").textContent = `${filtered.length} / ${GIFT_ITEMS.length} Gifts`;
+  document.getElementById("giftGrid").innerHTML = filtered.slice(0, 120).map(g => `
+    <div class="gift-card" data-coins="${g.coins}" data-name="${g.name}">
+      <span class="gift-emoji">${g.emoji}</span>
+      <span class="gift-name">${g.name}</span>
+      <span class="gift-cost">&#9672; ${g.coins.toLocaleString()}</span>
+    </div>
+  `).join("");
+}
+
+function openGiftModal() {
+  syncCoins();
+  renderGiftCatalog();
+  openModal("giftModal");
+}
+
+function openWalletModal(initialTab = "sendcoins") {
+  syncCoins();
+  if (typeof ZaygramPayments !== "undefined") {
+    ZaygramPayments.renderPackagesGrid();
+    ZaygramPayments.renderProvidersGrid();
+    ZaygramPayments.loadHistory();
+  }
+  renderTxList();
+  renderWithdrawals();
+  switchWalletTab(initialTab);
+  openModal("walletModal");
+}
+
+function switchWalletTab(tabName) {
+  document.querySelectorAll("[data-wtab]").forEach(b => b.classList.toggle("active", b.dataset.wtab === tabName));
+  document.querySelectorAll(".wallet-tab-pane").forEach(p => p.style.display = "none");
+  const pane = document.getElementById(`walletPane_${tabName}`);
+  if (pane) pane.style.display = "block";
+}
+
+function renderTxList() {
+  document.getElementById("txList").innerHTML = AppState.transactions.slice(0, 6).map(t => `
+    <div class="tx-item"><span>${t.label}</span><strong>${t.amount}</strong></div>
+  `).join("");
+}
+
+function renderWithdrawals() {
+  const el = document.getElementById("withdrawalHistoryList");
+  if (!el) return;
+  el.innerHTML = AppState.withdrawals.map(w => `
+    <div class="tx-item">
+      <span>${w.method}</span>
+      <strong>${w.amount} <small style="color:#ff85cb;">(${w.status})</small></strong>
+    </div>
+  `).join("");
+}
+
+const liveChatBox = document.getElementById("liveChatBox");
+function appendLiveChat(user, text) {
+  const div = document.createElement("div");
+  div.className = "live-msg";
+  div.innerHTML = `<strong>${user}</strong>${text}`;
+  liveChatBox.appendChild(div);
+  liveChatBox.scrollTop = liveChatBox.scrollHeight;
+}
+
+
+let callInterval = null;
+let uploadedMediaUrl = null;
+let uploadedMediaType = null;
+let isRecording = false;
+
+function renderInbox() {
+  const blocked = (typeof ZaygramChatSecurity !== "undefined") ? ZaygramChatSecurity.blockedHandles : new Set();
+  const unreadMap = (typeof ZaygramChatSecurity !== "undefined") ? ZaygramChatSecurity.unreadByPeer : {};
+  const locksMap = (typeof ZaygramChatSecurity !== "undefined") ? ZaygramChatSecurity.lockedChats : {};
+  const visibleThreads = AppState.chatThreads.filter(t => !blocked.has(t.user));
+
+  // 1. Render Top Horizontal Stories + Whisper Notes Row
+  const storiesRow = document.getElementById("zayInboxStoriesRow");
+  if (storiesRow) {
+    const myHandle = AppState.profileHandle || "@neon.creator";
+    const myInit = myHandle.replace("@", "").slice(0, 2).toUpperCase() || "ME";
+    const friendNotes = ["no buq 😊", "vibes ✨", "live soon", "online"];
+
+    let storiesHtml = `
+      <div class="zay-story-node" onclick="ZaygramStatus.openComposer()">
+        <div class="zay-note-bubble">Whisper, whisper</div>
+        <div class="zay-story-ring neutral">
+          <div class="zay-story-core">${myInit}</div>
+          <span class="zay-story-plus-badge">+</span>
+        </div>
+        <span class="zay-story-name">Create</span>
+      </div>
+    `;
+
+    storiesHtml += visibleThreads.map((t, i) => {
+      const note = friendNotes[i] || "";
+      const hasOnline = i === visibleThreads.length - 1;
+      return `
+        <div class="zay-story-node" onclick="openDirectChat('${t.id}')">
+          ${note ? `<div class="zay-note-bubble">${note}</div>` : `<div style="height:15px;"></div>`}
+          <div class="zay-story-ring ${i === 0 ? "neutral" : ""}">
+            <div class="zay-story-core">${t.initials}</div>
+            ${hasOnline ? `<span class="zay-story-online-badge"></span>` : ""}
+          </div>
+          <span class="zay-story-name">${t.user}</span>
+        </div>
+      `;
+    }).join("");
+
+    storiesRow.innerHTML = storiesHtml;
+  }
+
+  // 2. Render System Rows + Direct Message Rows matching screenshot
+  const container = document.getElementById("chatThreads");
+  if (!container) return;
+
+  const unreadNotifs = AppState.notifications.filter(n => n.unread).length || 8;
+  const topPinned = visibleThreads[0];
+  const restThreads = visibleThreads.slice(1);
+
+  let rowsHtml = `
+    <div class="zay-inbox-row" onclick="document.getElementById('openNotifBtn')?.click()">
+      <div class="zay-inbox-row-left">
+        <div class="zay-inbox-icon-circle" style="background:linear-gradient(135deg,#ff2a6d,#ff5e9c);">⚡</div>
+        <div class="zay-inbox-row-body">
+          <div class="zay-inbox-row-title">Activity &amp; new followers</div>
+          <div class="zay-inbox-row-sub">${AppState.notifications[0]?.text || "@aura.visuals liked your video."}</div>
+        </div>
+      </div>
+      <div class="zay-inbox-row-right">
+        <span class="zay-red-pill-count">${unreadNotifs}</span>
+      </div>
+    </div>
+  `;
+
+  if (topPinned) {
+    const uCount = unreadMap[topPinned.user] || 1;
+    rowsHtml += `
+      <div class="zay-inbox-row thread-card" data-chat="${topPinned.id}">
+        <div class="zay-inbox-row-left">
+          <div class="zay-inbox-icon-circle" style="background:radial-gradient(circle at 30% 30%,#ff5ebc,#240c3b); border:1px solid rgba(255,110,199,0.4);">${topPinned.initials}</div>
+          <div class="zay-inbox-row-body">
+            <div class="zay-inbox-row-title">${topPinned.user} 📌 ${locksMap[topPinned.user] ? "🔐" : ""}</div>
+            <div class="zay-inbox-row-sub">${topPinned.lastMsg}</div>
+          </div>
+        </div>
+        <div class="zay-inbox-row-right">
+          ${uCount > 0 ? `<span class="zay-red-pill-count">${uCount}</span>` : ""}
+        </div>
+      </div>
+    `;
+  }
+
+  rowsHtml += `
+    <div class="zay-inbox-row" onclick="ZaygramStatus.openPrivacyAndArchiveModal()">
+      <div class="zay-inbox-row-left">
+        <div class="zay-inbox-icon-circle" style="background:linear-gradient(135deg,#0ea5e9,#2563eb);">📥</div>
+        <div class="zay-inbox-row-body">
+          <div class="zay-inbox-row-title">Archive</div>
+          <div class="zay-inbox-row-sub">💎 Story &amp; chat archive</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="zay-inbox-row" onclick="showToast('System notifications: Creator updates active')">
+      <div class="zay-inbox-row-left">
+        <div class="zay-inbox-icon-circle" style="background:#171329; border:1px solid rgba(255,110,199,0.3);">🗂️</div>
+        <div class="zay-inbox-row-body">
+          <div class="zay-inbox-row-title">System notifications</div>
+          <div class="zay-inbox-row-sub">Creator updates: Ideas tailored to you · 12h</div>
+        </div>
+      </div>
+      <div class="zay-inbox-row-right">
+        <span class="zay-red-dot-sm"></span>
+      </div>
+    </div>
+  `;
+
+  rowsHtml += restThreads.map((t, idx) => {
+    const unread = unreadMap[t.user] || 0;
+    const locked = Boolean(locksMap[t.user]);
+    const showQuickCam = unread === 0 && idx % 2 === 1;
+    return `
+      <div class="zay-inbox-row thread-card" data-chat="${t.id}">
+        <div class="zay-inbox-row-left">
+          <div class="zay-story-ring ${idx === 0 ? "" : "neutral"}" style="width:48px; height:48px;">
+            <div class="zay-story-core" style="font-size:14px;">${t.initials}</div>
+          </div>
+          <div class="zay-inbox-row-body">
+            <div class="zay-inbox-row-title">${t.user} ${locked ? "🔐" : ""}</div>
+            <div class="zay-inbox-row-sub">${t.lastMsg}</div>
+          </div>
+        </div>
+        <div class="zay-inbox-row-right">
+          ${unread > 0 ? `<span class="zay-red-pill-count">${unread}</span>` : ""}
+          ${showQuickCam ? `<button type="button" class="zay-cam-quick-btn" onclick="event.stopPropagation(); openDirectChat('${t.id}');" title="Send Photo/Video">📷</button>` : ""}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  container.innerHTML = rowsHtml;
+}
+
+function renderDmBubbleHtml(m, idx = 0) {
+  const sideCls = m.from === "me" ? "me" : "";
+  const timeStr = m.time || `10.${String(36 + (idx % 12)).padStart(2, "0")}`;
+  const ticks = m.from === "me" ? `<span class="zay-wa-ticks">✓✓</span>` : "";
+  const metaHtml = `<span class="zay-wa-meta-row"><span>${timeStr}</span>${ticks}</span>`;
+  const quoteHtml = m.replyTo
+    ? `<div class="zay-wa-reply-box"><strong>${m.replyTo.author}</strong><span>${m.replyTo.text}</span></div>`
+    : "";
+
+  if (m.type === "sticker") {
+    return `<div class="dm-bubble ${sideCls}">${quoteHtml}<span style="font-size:32px;">${m.text}</span>${metaHtml}</div>`;
+  }
+  if (m.type === "image" && m.mediaUrl) {
+    return `<div class="dm-bubble ${sideCls}">${quoteHtml}<img src="${m.mediaUrl}" style="max-width:190px;border-radius:10px;display:block;" />${metaHtml}</div>`;
+  }
+  if (m.type === "video" && m.mediaUrl) {
+    return `<div class="dm-bubble ${sideCls}">${quoteHtml}<video src="${m.mediaUrl}" controls style="max-width:210px;border-radius:10px;display:block;"></video>${metaHtml}</div>`;
+  }
+  if (m.type === "audio") {
+    const audioBody = m.mediaUrl
+      ? `<div><div style="font-size:12px;font-weight:700;margin-bottom:4px;">🎤 ${m.text || "Voice Note"}</div><audio src="${m.mediaUrl}" controls style="max-width:210px;height:30px;"></audio></div>`
+      : `<div style="font-size:12.5px;font-weight:700;">🎤 ${m.text || "Voice Note"}</div>`;
+    return `<div class="dm-bubble ${sideCls}">${quoteHtml}${audioBody}${metaHtml}</div>`;
+  }
+  if (m.type === "file" && m.mediaUrl) {
+    return `<div class="dm-bubble ${sideCls}">${quoteHtml}<a href="${m.mediaUrl}" download="${m.fileName || "file"}" class="chat-file-card" style="color:#fff;text-decoration:none;">📎 <span><strong>${m.fileName || m.text}</strong></span></a>${metaHtml}</div>`;
+  }
+  return `<div class="dm-bubble ${sideCls}">${quoteHtml}<span>${m.text}</span>${metaHtml}</div>`;
+}
+
+function openDirectChat(id) {
+  const thread = AppState.chatThreads.find(t => t.id === id);
+  if (!thread) return;
+  if (typeof ZaygramChatSecurity !== "undefined") {
+    if (!ZaygramChatSecurity.canOpenThread(thread.user)) return;
+    ZaygramChatSecurity.activePeerHandle = thread.user;
+    ZaygramChatSecurity.refreshPeerHeaderStatus(thread.user);
+  }
+  AppState.activeChatId = id;
+  document.getElementById("chatPeerName").textContent = thread.user;
+  const avEl = document.getElementById("chatPeerAvatar");
+  if (avEl) avEl.textContent = thread.initials || thread.user.replace("@", "").slice(0, 2).toUpperCase();
+  const dmBox = document.getElementById("dmMessages");
+  dmBox.innerHTML = thread.messages.map((m, i) => renderDmBubbleHtml(m, i)).join("");
+  openModal("directChatModal");
+  dmBox.scrollTop = dmBox.scrollHeight;
+}
+
+function launchCall(type, peer, initials) {
+  document.getElementById("callTypeLabel").textContent = type;
+  document.getElementById("callPeerTitle").textContent = peer;
+  document.getElementById("callPeerInitials").textContent = initials;
+  document.getElementById("callTimerText").textContent = "Ringing...";
+  openModal("callOverlayModal");
+  let sec = 0;
+  let connected = false;
+  clearInterval(callInterval);
+
+  const callMode = type.toLowerCase().includes("video") ? "video" : "voice";
+  if (typeof ZaygramChatSecurity !== "undefined") {
+    ZaygramChatSecurity.recordCallLog(peer, callMode, "missed", 0);
+  }
+  if (typeof ZaygramRealtimeHub !== "undefined") {
+    ZaygramRealtimeHub.startWebRTCCall(callMode, peer);
+  }
+
+  setTimeout(() => {
+    connected = true;
+    callInterval = setInterval(() => {
+      sec++;
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      document.getElementById("callTimerText").textContent = `Connected • ${m}:${s}`;
+      if (typeof ZaygramChatSecurity !== "undefined" && ZaygramChatSecurity.callHistory.length) {
+        ZaygramChatSecurity.callHistory[0].status = "completed";
+        ZaygramChatSecurity.callHistory[0].duration = sec;
+        ZaygramChatSecurity.saveLocal();
+        ZaygramChatSecurity.renderCallHistory();
+      }
+    }, 1000);
+  }, 1200);
+}
+
+
+const toastEl = document.getElementById("toast");
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(window._tt);
+  window._tt = setTimeout(() => toastEl.classList.remove("show"), 2000);
+}
+
+function persistState() {
+  PulseDB.saveAll(AppState);
+}
+
+function addNotification(type, text) {
+  AppState.notifications.unshift({
+    id: "n" + Date.now(),
+    type,
+    text,
+    time: "Just now",
+    unread: true
+  });
+  updateNotifBadge();
+}
+
+function updateNotifBadge() {
+  const dot = document.getElementById("notifUnreadDot");
+  if (!dot) return;
+  const hasUnread = AppState.notifications.some(n => n.unread);
+  dot.style.display = hasUnread ? "block" : "none";
+}
+
+function addAuditLog(event) {
+  AppState.auditLogs.unshift({ event, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
+  if (AppState.auditLogs.length > 25) AppState.auditLogs.pop();
+}
+
+function openModal(id) { document.getElementById(id).classList.add("open"); }
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+document.querySelectorAll("[data-close]").forEach(btn => {
+  btn.addEventListener("click", () => closeModal(btn.dataset.close));
+});
+
+function switchView(id) {
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".dock-btn[data-nav]").forEach(b => b.classList.toggle("active", b.dataset.nav === id));
+  if (id === "discoverView") renderDiscover();
+  if (id === "inboxView") renderInbox();
+  if (id === "friendsView" && typeof ZaygramStatus !== "undefined") ZaygramStatus.renderFriendsTabView();
+  if (id === "profileView") renderProfile();
+}
+
+// Feed interactions
+
+async function copyTextToClipboard(text, successLabel = "Link copied!") {
+  const val = String(text || "");
+  if (!val) return false;
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(val);
+      if (typeof showToast === "function") showToast(successLabel);
+      return true;
+    }
+  } catch (_) {}
+
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = val;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, val.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    if (ok) {
+      if (typeof showToast === "function") showToast(successLabel);
+      return true;
+    }
+  } catch (_) {}
+
+  if (typeof showToast === "function") showToast(`${successLabel} (${val})`);
+  return false;
+}
+
+function getShareUrlForVideo(video) {
+  const baseUrl = window.location.href.split("#")[0];
+  const sep = baseUrl.includes("?") ? "&" : "?";
+  return `${baseUrl}${sep}video=${encodeURIComponent(video.id)}`;
+}
+
+function getProfileShareUrl() {
+  const baseUrl = window.location.href.split("#")[0];
+  const sep = baseUrl.includes("?") ? "&" : "?";
+  const handle = (typeof AppState !== "undefined" && AppState.profileHandle)
+    ? AppState.profileHandle
+    : "@neon.creator";
+  return `${baseUrl}${sep}user=${encodeURIComponent(handle)}`;
+}
+
+videoFeed.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action]");
+  if (!btn) return;
+  const v = AppState.videos.find(item => item.id === btn.dataset.id);
+  if (!v) return;
+
+  const act = btn.dataset.action;
+  if (act === "like") {
+    v.liked = !v.liked;
+    v.likesCount = (v.likesCount || 0) + (v.liked ? 1 : -1);
+    if (v.liked) addNotification("like", `You liked ${v.user}'s post`);
+    persistState();
+    renderFeed();
+  }
+  if (act === "save") {
+    v.saved = !v.saved;
+    persistState();
+    renderFeed();
+    showToast(v.saved ? "Saved" : "Unsaved");
+  }
+  if (act === "lock") {
+    v.locked = !v.locked;
+    addAuditLog(`Video ${v.id} ${v.locked ? "locked" : "unlocked"}`);
+    persistState();
+    renderFeed();
+    showToast(v.locked ? "Locked to Private Vault" : "Unlocked");
+  }
+  if (act === "follow") {
+    v.following = !v.following;
+    if (v.following) addNotification("follow", `You followed ${v.user}`);
+    persistState();
+    renderFeed();
+    showToast(v.following ? `Following ${v.user}` : `Unfollowed ${v.user}`);
+  }
+  if (act === "comment") { openComments(v.id); }
+  if (act === "gift") { openGiftModal(); }
+  if (act === "share") {
+    v.sharesCount = (v.sharesCount || 0) + 1;
+    const shareUrl = getShareUrlForVideo(v);
+    persistState();
+    renderFeed();
+    if (navigator.share) {
+      navigator.share({
+        title: `Zaygram — ${v.user}`,
+        text: v.caption || "Check out this Zaygram video",
+        url: shareUrl
+      }).catch(() => copyTextToClipboard(shareUrl, "Video link copied!"));
+    } else {
+      copyTextToClipboard(shareUrl, "Video link copied!");
+    }
+  }
+});
+
+// Top tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    AppState.activeTab = btn.dataset.tab;
+    switchView("feedView");
+    renderFeed();
+  });
+});
+
+// Navigation
+document.querySelectorAll(".dock-btn[data-nav]").forEach(btn => btn.addEventListener("click", () => switchView(btn.dataset.nav)));
+document.getElementById("topSearchBtn").addEventListener("click", () => switchView("discoverView"));
+document.getElementById("searchInput").addEventListener("input", (e) => renderDiscover(e.target.value));
+
+document.getElementById("trendingTags").addEventListener("click", (e) => {
+  const chip = e.target.closest(".tag-chip");
+  if (!chip) return;
+  const inp = document.getElementById("searchInput");
+  inp.value = chip.dataset.tag;
+  renderDiscover(chip.dataset.tag);
+});
+
+document.getElementById("discoverGrid").addEventListener("click", (e) => {
+  const tile = e.target.closest("[data-jump-video]");
+  if (!tile) return;
+  AppState.activeTab = "foryou";
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === "foryou"));
+  switchView("feedView");
+  renderFeed();
+});
+
+// Comments
+document.getElementById("commentForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("commentInput");
+  if (!inp.value.trim()) return;
+  const v = AppState.videos.find(x => x.id === AppState.activeCommentVideoId);
+  v.comments.push({ user: AppState.profileHandle, text: inp.value.trim() });
+  inp.value = "";
+  persistState();
+  openComments(AppState.activeCommentVideoId);
+  renderFeed();
+});
+
+// 500 Gifts Interactions
+document.getElementById("giftCategoryBar").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-gcat]");
+  if (!btn) return;
+  AppState.giftCategory = btn.dataset.gcat;
+  renderGiftCatalog();
+});
+
+document.getElementById("giftSearchInput").addEventListener("input", (e) => {
+  AppState.giftSearch = e.target.value;
+  renderGiftCatalog();
+});
+
+document.getElementById("giftGrid").addEventListener("click", (e) => {
+  const card = e.target.closest(".gift-card");
+  if (!card) return;
+  const cost = Number(card.dataset.coins);
+  if (AppState.coinBalance < cost) { showToast("Not enough coins!"); return; }
+  AppState.coinBalance -= cost;
+  AppState.creatorDiamonds += Math.round(cost * 0.8);
+  AppState.transactions.unshift({ label: `Sent ${card.dataset.name}`, amount: `-${cost}` });
+  addNotification("gift", `Sent ${card.dataset.name} (${cost} coins)`);
+  persistState();
+  syncCoins();
+  appendLiveChat("You", `Sent ${card.dataset.name} (${cost} coins)!`);
+  showToast(`Sent ${card.dataset.name}!`);
+});
+
+// Wallet, Creator Earnings & Withdrawals
+document.querySelectorAll("[data-wtab]").forEach(btn => {
+  btn.addEventListener("click", () => switchWalletTab(btn.dataset.wtab));
+});
+
+// Fake instant coin credit disabled; verified via ZaygramPayments
+
+document.querySelectorAll(".pay-method").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".pay-method").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    AppState.selectedPaymentMethod = btn.dataset.pay;
+  });
+});
+
+function refreshWalletSections() {
+  if (typeof syncCoins === "function") syncCoins();
+  if (typeof renderTxList === "function") renderTxList();
+  if (typeof renderWithdrawals === "function") renderWithdrawals();
+  if (typeof ZaygramPayments !== "undefined" && typeof ZaygramPayments.loadHistory === "function") {
+    try { ZaygramPayments.loadHistory(); } catch (_) {}
+  }
+}
+
+document.querySelectorAll("[data-wtab]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    switchWalletTab(btn.dataset.wtab);
+    refreshWalletSections();
+  });
+});
+
+
+document.querySelectorAll("[data-quickcoins]").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    document.querySelectorAll("[data-quickcoins]").forEach(c => c.classList.remove("active"));
+    chip.classList.add("active");
+    const amtInp = document.getElementById("sendCoinAmountInput");
+    if (amtInp) amtInp.value = chip.dataset.quickcoins;
+  });
+});
+
+const directSendCoinsForm = document.getElementById("directSendCoinsForm");
+if (directSendCoinsForm) {
+  directSendCoinsForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const rawUser = (document.getElementById("sendCoinRecipientInput")?.value || "").trim();
+    const amount = Math.floor(Number(document.getElementById("sendCoinAmountInput")?.value || 0));
+    const note = (document.getElementById("sendCoinNoteInput")?.value || "").trim();
+
+    if (!rawUser) {
+      showToast("Enter recipient @username");
+      return;
+    }
+    const recipient = rawUser.startsWith("@") ? rawUser : "@" + rawUser;
+    if (!amount || amount <= 0) {
+      showToast("Enter a valid coin amount");
+      return;
+    }
+    if (amount > Number(AppState.coinBalance || 0)) {
+      showToast("Insufficient Z-Coins balance");
+      return;
+    }
+
+    AppState.coinBalance = Number(AppState.coinBalance || 0) - amount;
+    const summaryLabel = note ? `Sent ${amount.toLocaleString()} Coins to ${recipient} (${note})` : `Sent ${amount.toLocaleString()} Coins to ${recipient}`;
+    AppState.transactions.unshift({
+      label: summaryLabel,
+      amount: `-${amount.toLocaleString()} Coins`
+    });
+    if (typeof addNotification === "function") {
+      addNotification("gift", `You sent ${amount.toLocaleString()} Z-Coins to ${recipient}`);
+    }
+    if (typeof addAuditLog === "function") {
+      addAuditLog(`Sent ${amount} Z-Coins to ${recipient}`);
+    }
+
+    // Also log into chat thread if recipient exists so sender/receiver see transfer activity
+    if (Array.isArray(AppState.chatThreads)) {
+      let thread = AppState.chatThreads.find(t => t.user.toLowerCase() === recipient.toLowerCase());
+      if (thread) {
+        const msgText = `◈ Sent you ${amount.toLocaleString()} Z-Coins${note ? " — " + note : ""}`;
+        thread.lastMsg = msgText;
+        thread.messages.push({ from: "me", type: "text", text: msgText });
+      }
+    }
+
+    if (typeof ZaygramRealtimeHub !== "undefined") {
+      ZaygramRealtimeHub.broadcastEvent("CHAT_MESSAGE", {
+        sender: AppState.profileHandle || "@neon.creator",
+        to: recipient,
+        type: "text",
+        text: `◈ Sent you ${amount.toLocaleString()} Z-Coins${note ? " — " + note : ""}`
+      });
+    }
+
+    document.getElementById("sendCoinAmountInput").value = "";
+    document.getElementById("sendCoinNoteInput").value = "";
+    document.querySelectorAll("[data-quickcoins]").forEach(c => c.classList.remove("active"));
+
+    if (typeof persistState === "function") persistState();
+    if (typeof syncCoins === "function") syncCoins();
+    if (typeof renderTxList === "function") renderTxList();
+    if (typeof ZaygramRealtimeHub !== "undefined") {
+      ZaygramRealtimeHub.recordLedgerEntry({
+        senderHandle: AppState.profileHandle || "@neon.creator",
+        recipientHandle: recipient,
+        entryType: "send_coins",
+        coinsDelta: -amount,
+        note: note || null,
+        status: "completed"
+      });
+    }
+    if (typeof renderInbox === "function") renderInbox();
+    showToast(`Sent ${amount.toLocaleString()} Z-Coins to ${recipient}!`);
+  });
+}
+
+document.getElementById("convertDiamondsBtn").addEventListener("click", () => {
+  const diamonds = Number(AppState.creatorDiamonds || 0);
+  if (diamonds <= 0) {
+    showToast("No Diamonds available to convert yet");
+    return;
+  }
+  const usd = Math.max(0.01, Number((diamonds * 0.005).toFixed(2)));
+  AppState.cashBalance = Number((Number(AppState.cashBalance || 0) + usd).toFixed(2));
+  AppState.creatorDiamonds = 0;
+  AppState.transactions.unshift({
+    label: `Converted ${diamonds.toLocaleString()} Diamonds`,
+    amount: `+$${usd.toFixed(2)}`
+  });
+  addNotification("system", `Converted ${diamonds.toLocaleString()} Diamonds to $${usd.toFixed(2)} Cash`);
+  addAuditLog(`Diamonds converted: ${diamonds} -> $${usd.toFixed(2)}`);
+  persistState();
+  refreshWalletSections();
+  const badge = document.getElementById("diamondConvertReadyBadge");
+  if (badge) badge.textContent = "Converted ✓";
+  showToast(`Converted ${diamonds.toLocaleString()} Diamonds to $${usd.toFixed(2)}!`);
+});
+
+const claimFundBtn = document.getElementById("claimCreatorFundBtn");
+if (claimFundBtn) {
+  claimFundBtn.addEventListener("click", () => {
+    const totalViews = AppState.videos.reduce((sum, v) => sum + (v.likesCount || 500) * 4, 2400);
+    const earnedUsd = Number(((totalViews / 1000) * 1.85 * 0.8).toFixed(2));
+    const bonusDiamonds = 400;
+    AppState.cashBalance = Number((Number(AppState.cashBalance || 0) + earnedUsd).toFixed(2));
+    AppState.creatorDiamonds = Number(AppState.creatorDiamonds || 0) + bonusDiamonds;
+    AppState.transactions.unshift({
+      label: `Creator Fund RPM Payout`,
+      amount: `+$${earnedUsd.toFixed(2)}`
+    });
+    persistState();
+    syncCoins();
+    renderTxList();
+    showToast(`Claimed $${earnedUsd.toFixed(2)} + ${bonusDiamonds} Diamonds!`);
+  });
+}
+
+document.getElementById("withdrawForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const amt = Number(document.getElementById("withdrawAmountInput").value);
+  const method = document.getElementById("withdrawMethodSelect").value;
+  if (!amt || amt < 10 || amt > AppState.cashBalance) {
+    showToast("Enter valid amount ($10 – available balance)");
+    return;
+  }
+  AppState.cashBalance = Number((AppState.cashBalance - amt).toFixed(2));
+  AppState.withdrawals.unshift({ method, amount: `$${amt.toFixed(2)}`, status: "Processing" });
+  AppState.transactions.unshift({ label: `Withdrawal (${method})`, amount: `-$${amt.toFixed(2)}` });
+  addNotification("system", `Withdrawal of $${amt.toFixed(2)} via ${method} submitted`);
+  addAuditLog(`Withdrawal requested: $${amt.toFixed(2)}`);
+  document.getElementById("withdrawAmountInput").value = "";
+  persistState();
+  syncCoins();
+  renderTxList();
+  renderWithdrawals();
+  showToast("Withdrawal submitted!");
+});
+
+document.getElementById("openWalletBtn").addEventListener("click", () => openWalletModal("wallet"));
+document.getElementById("walletShortcutBtn").addEventListener("click", () => openWalletModal("earnings"));
+document.getElementById("rechargeFromGiftBtn").addEventListener("click", () => {
+  closeModal("giftModal");
+  openWalletModal("wallet");
+});
+
+// Live Stream
+document.getElementById("openLiveBtn").addEventListener("click", () => {
+  liveChatBox.innerHTML = "";
+  appendLiveChat("@kaizen", "Welcome to the stream!");
+  appendLiveChat("@mira.x", "500 Gifts unlocked in Live!");
+  openModal("liveStreamModal");
+});
+
+document.getElementById("liveChatForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("liveChatInput");
+  if (!inp.value.trim()) return;
+  appendLiveChat(AppState.profileHandle, inp.value.trim());
+  inp.value = "";
+});
+
+document.getElementById("liveGiftBtn").addEventListener("click", openGiftModal);
+
+// Messages & Calls
+document.getElementById("chatThreads").addEventListener("click", (e) => {
+  const callBtn = e.target.closest("[data-quickcall]");
+  if (callBtn) {
+    e.stopPropagation();
+    launchCall(callBtn.dataset.quickcall, callBtn.dataset.peer, callBtn.dataset.init);
+    return;
+  }
+  const card = e.target.closest(".thread-card");
+  if (card) openDirectChat(card.dataset.chat);
+});
+
+document.getElementById("dmForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("dmInput");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = "";
+  if (typeof ZaygramChatSecurity !== "undefined") {
+    ZaygramChatSecurity.appendChatPayload({ type: "text", text: txt });
+  } else {
+    const thread = AppState.chatThreads.find(t => t.id === AppState.activeChatId);
+    thread.messages.push({ from: "me", type: "text", text: txt });
+    thread.lastMsg = txt;
+    persistState();
+    openDirectChat(AppState.activeChatId);
+  }
+});
+
+document.getElementById("startAudioCallBtn").addEventListener("click", () => {
+  const t = AppState.chatThreads.find(x => x.id === AppState.activeChatId);
+  launchCall("VOICE CALL", t.user, t.initials);
+});
+document.getElementById("startVideoCallBtn").addEventListener("click", () => {
+  const t = AppState.chatThreads.find(x => x.id === AppState.activeChatId);
+  launchCall("VIDEO CALL", t.user, t.initials);
+});
+document.getElementById("endCallBtn").addEventListener("click", () => {
+  clearInterval(callInterval);
+  if (typeof ZaygramRealtimeHub !== "undefined") ZaygramRealtimeHub.endWebRTCCall(true);
+  closeModal("callOverlayModal");
+  showToast("Call ended");
+});
+
+// Camera, Gallery & Video Editor (Upgraded)
+let activeCameraStream = null;
+let cameraMediaRecorder = null;
+let cameraRecordedChunks = [];
+let cameraFacingMode = "user";
+
+function stopActiveCameraStream() {
+  if (activeCameraStream && activeCameraStream.getTracks) {
+    activeCameraStream.getTracks().forEach(t => t.stop());
+    activeCameraStream = null;
+  }
+  const vid = document.getElementById("liveCameraFeed");
+  if (vid && vid.srcObject) vid.srcObject = null;
+}
+
+async function startZayCamera(preferredMode) {
+  const vid = document.getElementById("liveCameraFeed");
+  const placeholder = document.getElementById("cameraPlaceholder");
+  const mode = preferredMode || cameraFacingMode || "user";
+
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    showToast("Camera API unavailable — pick from Gallery");
+    return;
+  }
+
+  stopActiveCameraStream();
+
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: mode } },
+      audio: true
+    });
+    activeCameraStream = stream;
+    if (vid) {
+      vid.srcObject = stream;
+      vid.muted = true;
+      vid.playsInline = true;
+      vid.play().catch(() => {});
+    }
+    if (placeholder) placeholder.style.display = "none";
+    showToast(`Camera active (${mode === "user" ? "Front" : "Back"})`);
+  } catch (err) {
+    try {
+      const fallbackStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+      activeCameraStream = fallbackStream;
+      if (vid) {
+        vid.srcObject = fallbackStream;
+        vid.play().catch(() => {});
+      }
+      if (placeholder) placeholder.style.display = "none";
+      showToast("Camera active");
+    } catch (_) {
+      showToast("Camera permission blocked — use Gallery");
+    }
+  }
+}
+
+
+const sbUrlInp = document.getElementById("supabaseUrlInput");
+if (sbUrlInp && !sbUrlInp.value) {
+  sbUrlInp.value = localStorage.getItem("zay_supabase_url") || "https://cqvebgmfmehafgayamum.supabase.co";
+}
+const sbKeyInp = document.getElementById("supabaseKeyInput");
+if (sbKeyInp && !sbKeyInp.value) {
+  sbKeyInp.value = localStorage.getItem("zay_supabase_anon_key") || "sb_publishable_xM2br4qva3-6Nl8CJgYY5Q_22-GgdIP";
+}
+
+document.getElementById("openCameraModal").addEventListener("click", () => {
+  openModal("cameraModal");
+});
+
+document.querySelectorAll('[data-close="cameraModal"]').forEach(btn => {
+  btn.addEventListener("click", () => {
+    if (cameraMediaRecorder && cameraMediaRecorder.state === "recording") {
+      try { cameraMediaRecorder.stop(); } catch (_) {}
+    }
+    isRecording = false;
+    document.getElementById("recordBtn")?.classList.remove("recording");
+    document.getElementById("recIndicator")?.classList.remove("active");
+    stopActiveCameraStream();
+  });
+});
+
+document.getElementById("startCameraBtn").addEventListener("click", async () => {
+  if (activeCameraStream) {
+    cameraFacingMode = cameraFacingMode === "user" ? "environment" : "user";
+  }
+  await startZayCamera(cameraFacingMode);
+});
+
+document.getElementById("recordBtn").addEventListener("click", () => {
+  const recBtn = document.getElementById("recordBtn");
+  const recInd = document.getElementById("recIndicator");
+
+  if (!isRecording) {
+    isRecording = true;
+    recBtn.classList.add("recording");
+    recInd.classList.add("active");
+
+    if (activeCameraStream && typeof MediaRecorder !== "undefined") {
+      try {
+        cameraRecordedChunks = [];
+        cameraMediaRecorder = new MediaRecorder(activeCameraStream);
+        cameraMediaRecorder.ondataavailable = (ev) => {
+          if (ev.data && ev.data.size > 0) cameraRecordedChunks.push(ev.data);
+        };
+        cameraMediaRecorder.onstop = () => {
+          if (cameraRecordedChunks.length > 0) {
+            const blob = new Blob(cameraRecordedChunks, { type: "video/webm" });
+            uploadedMediaUrl = URL.createObjectURL(blob);
+            uploadedMediaType = "video";
+            const vid = document.getElementById("liveCameraFeed");
+            if (vid) {
+              stopActiveCameraStream();
+              vid.src = uploadedMediaUrl;
+              vid.muted = false;
+              vid.controls = true;
+              vid.play().catch(() => {});
+            }
+            showToast("Video clip recorded & ready to post!");
+          }
+        };
+        cameraMediaRecorder.start();
+        showToast("Recording video clip...");
+        return;
+      } catch (_) {}
+    }
+
+    showToast("Recording clip... Tap shutter again to finish");
+  } else {
+    isRecording = false;
+    recBtn.classList.remove("recording");
+    recInd.classList.remove("active");
+    if (cameraMediaRecorder && cameraMediaRecorder.state === "recording") {
+      try { cameraMediaRecorder.stop(); } catch (_) {}
+    } else {
+      showToast("Clip captured!");
+    }
+  }
+});
+
+document.getElementById("galleryFileInput").addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  stopActiveCameraStream();
+  uploadedMediaUrl = URL.createObjectURL(file);
+  uploadedMediaType = file.type.startsWith("video") ? "video" : "image";
+  const vid = document.getElementById("liveCameraFeed");
+  const placeholder = document.getElementById("cameraPlaceholder");
+  if (uploadedMediaType === "video" && vid) {
+    vid.src = uploadedMediaUrl;
+    vid.controls = true;
+    vid.play().catch(() => {});
+    if (placeholder) placeholder.style.display = "none";
+  } else if (placeholder) {
+    placeholder.innerHTML = `<p>Loaded: ${file.name}</p>`;
+    placeholder.style.display = "block";
+  }
+});
+
+document.querySelectorAll("[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("[data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    AppState.editorFilter = btn.dataset.filter;
+    document.getElementById("liveCameraFeed").style.filter = AppState.editorFilter;
+    showToast(`Filter: ${btn.textContent}`);
+  });
+});
+
+document.getElementById("editorSpeedSelect").addEventListener("change", (e) => {
+  AppState.editorSpeed = e.target.value;
+  showToast(`Playback speed: ${AppState.editorSpeed}`);
+});
+
+document.getElementById("editorTrimRange").addEventListener("input", (e) => {
+  AppState.editorTrim = e.target.value;
+  document.getElementById("editorTrimLabel").textContent = `${e.target.value}s`;
+});
+
+document.getElementById("publishPostForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const caption = document.getElementById("postCaptionInput").value.trim();
+  const sticker = document.getElementById("editorStickerInput").value.trim();
+  AppState.videos.unshift({
+    id: "v" + Date.now(),
+    category: "foryou",
+    user: AppState.profileHandle,
+    initials: AppState.profileHandle.replace("@", "").slice(0, 2).toUpperCase(),
+    caption,
+    sound: `Edited (${AppState.editorSpeed} • ${AppState.editorTrim}s)`,
+    gradient: "radial-gradient(circle at 50% 30%, #ff2a9d 0%, #7209b7 55%, #07050a 95%)",
+    filterCss: AppState.editorFilter,
+    sticker,
+    mediaUrl: uploadedMediaUrl,
+    mediaType: uploadedMediaType,
+    likesCount: 1,
+    sharesCount: 0,
+    liked: true,
+    saved: false,
+    locked: false,
+    following: true,
+    comments: []
+  });
+  uploadedMediaUrl = null;
+  document.getElementById("postCaptionInput").value = "";
+  document.getElementById("editorStickerInput").value = "";
+  persistState();
+  closeModal("cameraModal");
+  switchView("feedView");
+  renderFeed();
+  showToast("Edited & Published!");
+});
+
+// Profile Tabs & Follow/Followers Drawer
+document.querySelectorAll(".p-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".p-tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    AppState.profileSubTab = tab.dataset.ptab;
+    renderProfile();
+  });
+});
+
+function openFollowModal(mode) {
+  document.getElementById("followModalTitle").textContent = mode === "followers" ? "Followers" : "Following";
+  document.getElementById("followListContainer").innerHTML = AppState.users.filter(u => u.handle !== AppState.profileHandle).map(u => `
+    <div class="tx-item">
+      <div>
+        <strong>${u.handle}</strong><br/>
+        <small style="color:var(--text-muted);">${formatNum(u.followers)} followers</small>
+      </div>
+      <button type="button" class="glass-action-pill accent" data-toggle-user="${u.handle}">Following</button>
+    </div>
+  `).join("");
+  openModal("followListModal");
+}
+
+document.getElementById("statFollowingBox").addEventListener("click", () => openFollowModal("following"));
+document.getElementById("statFollowersBox").addEventListener("click", () => openFollowModal("followers"));
+
+// Notifications
+function renderNotifications() {
+  document.getElementById("notificationsList").innerHTML = AppState.notifications.map(n => `
+    <div class="tx-item" style="${n.unread ? 'border:1px solid rgba(255,42,157,0.45);' : ''}">
+      <span>${n.text}</span>
+      <small style="color:#ff85cb;white-space:nowrap;margin-left:8px;">${n.time}</small>
+    </div>
+  `).join("");
+  AppState.notifications.forEach(n => n.unread = false);
+  updateNotifBadge();
+  persistState();
+}
+
+document.getElementById("openNotifBtn").addEventListener("click", () => {
+  renderNotifications();
+  openModal("notificationsModal");
+});
+
+// Admin Dashboard & Security
+function renderAdminDashboard() {
+  document.getElementById("adminTotalUsers").textContent = AppState.users.length;
+  document.getElementById("adminTotalVideos").textContent = AppState.videos.length;
+  document.getElementById("adminTotalCoins").textContent = formatNum(AppState.coinBalance);
+
+  document.getElementById("adminUsersList").innerHTML = AppState.users.map(u => `
+    <div class="tx-item">
+      <div>
+        <strong>${u.handle}</strong> <small style="color:#ff85cb;">(${u.role})</small><br/>
+        <small style="color:var(--text-muted);">${u.email} • ${u.status}</small>
+      </div>
+      ${u.role !== "Admin" ? `<button type="button" class="danger-pill" data-ban-user="${u.handle}">${u.status === "Active" ? "Suspend" : "Restore"}</button>` : `<span class="glass-chip-badge">Protected</span>`}
+    </div>
+  `).join("");
+
+  document.getElementById("adminAuditList").innerHTML = AppState.auditLogs.slice(0, 8).map(l => `
+    <div class="tx-item"><span>${l.event}</span><small style="color:#ff85cb;">${l.time}</small></div>
+  `).join("");
+}
+
+document.getElementById("openAdminBtn").addEventListener("click", () => {
+  renderAdminDashboard();
+  openModal("adminModal");
+});
+
+document.getElementById("adminUsersList").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-ban-user]");
+  if (!btn) return;
+  const user = AppState.users.find(u => u.handle === btn.dataset.banUser);
+  if (!user) return;
+  user.status = user.status === "Active" ? "Suspended" : "Active";
+  addAuditLog(`Admin ${user.status.toLowerCase()} user ${user.handle}`);
+  persistState();
+  renderAdminDashboard();
+  showToast(`${user.handle} ${user.status}`);
+});
+
+document.getElementById("sec2faToggle").addEventListener("change", (e) => {
+  AppState.securitySettings.twoFactor = e.target.checked;
+  addAuditLog(`2FA ${e.target.checked ? "enabled" : "disabled"}`);
+  persistState();
+  showToast(`2FA ${e.target.checked ? "Enabled" : "Disabled"}`);
+});
+
+document.getElementById("secSpamToggle").addEventListener("change", (e) => {
+  AppState.securitySettings.antiSpamFilter = e.target.checked;
+  addAuditLog(`AI Anti-Spam ${e.target.checked ? "enabled" : "disabled"}`);
+  persistState();
+  showToast(`Anti-Spam ${e.target.checked ? "Enabled" : "Disabled"}`);
+});
+
+// Settings & Database
+document.getElementById("openSettingsBtn").addEventListener("click", () => {
+  document.getElementById("editHandleInput").value = AppState.profileHandle;
+  document.getElementById("editBioInput").value = AppState.profileBio;
+  document.getElementById("fbDatabaseUrlInput").value = localStorage.getItem(FB_URL_KEY) || "";
+  openModal("settingsModal");
+});
+
+document.getElementById("editAccountBtn").addEventListener("click", () => {
+  document.getElementById("editHandleInput").value = AppState.profileHandle;
+  document.getElementById("editBioInput").value = AppState.profileBio;
+  openModal("settingsModal");
+});
+
+document.getElementById("accountForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  AppState.profileHandle = document.getElementById("editHandleInput").value.trim() || "@neon.creator";
+  AppState.profileBio = document.getElementById("editBioInput").value.trim();
+  persistState();
+  renderProfile();
+  closeModal("settingsModal");
+  showToast("Account saved");
+});
+
+document.getElementById("firebaseConnectForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const url = document.getElementById("fbDatabaseUrlInput").value.trim();
+  if (PulseDB.connectFirebase(url)) {
+    persistState();
+    PulseDB.listenCloudUpdates((remote) => {
+      Object.assign(AppState, remote);
+      syncCoins();
+      renderFeed();
+    });
+    showToast("Connected to Firebase!");
+  } else {
+    showToast("Invalid Firebase URL");
+  }
+});
+
+// Authentication: Login, Sign Up, Forgot Password & Lock
+function switchAuthMode(mode) {
+  document.querySelectorAll("[data-authmode]").forEach(b => b.classList.toggle("active", b.dataset.authmode === mode));
+  document.getElementById("authLoginPane").style.display = mode === "login" ? "block" : "none";
+  document.getElementById("authSignupPane").style.display = mode === "signup" ? "block" : "none";
+  document.getElementById("authForgotPane").style.display = mode === "forgot" ? "block" : "none";
+}
+
+document.querySelectorAll("[data-authmode]").forEach(btn => {
+  btn.addEventListener("click", () => switchAuthMode(btn.dataset.authmode));
+});
+
+document.getElementById("openForgotBtn").addEventListener("click", () => switchAuthMode("forgot"));
+document.getElementById("backToLoginBtn").addEventListener("click", () => switchAuthMode("login"));
+
+document.getElementById("openAuthLockBtn").addEventListener("click", () => {
+  switchAuthMode("login");
+  openModal("authModal");
+});
+
+document.getElementById("loginForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const idInput = document.getElementById("loginIdentityInput").value.trim();
+  const user = AppState.users.find(u => u.email.toLowerCase() === idInput.toLowerCase() || u.handle.toLowerCase() === idInput.toLowerCase());
+  const activeUser = user || { handle: idInput.startsWith("@") ? idInput : "@" + idInput.split("@")[0], email: idInput, role: "Creator" };
+  AppState.currentUser = activeUser;
+  AppState.profileHandle = activeUser.handle;
+  if (window.supabaseClient && idInput.includes("@")) {
+    const pwd = document.getElementById("loginPasswordInput").value;
+    window.supabaseClient.auth.signInWithPassword({ email: idInput, password: pwd }).catch(() => {});
+  }
+  addAuditLog(`User logged in: ${activeUser.handle}`);
+  persistState();
+  renderProfile();
+  closeModal("authModal");
+  showToast(`Welcome back, ${activeUser.handle}`);
+});
+
+document.getElementById("signupForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const rawHandle = document.getElementById("signupHandleInput").value.trim();
+  const handle = rawHandle.startsWith("@") ? rawHandle : "@" + rawHandle;
+  const email = document.getElementById("signupEmailInput").value.trim();
+  const password = document.getElementById("signupPasswordInput").value;
+  const newUser = { handle, email, password, role: "Creator", status: "Active", followers: 1, following: 1 };
+  AppState.users.push(newUser);
+  AppState.currentUser = newUser;
+  AppState.profileHandle = handle;
+  addAuditLog(`New account created: ${handle}`);
+  persistState();
+  renderProfile();
+  closeModal("authModal");
+  showToast(`Account created: ${handle}`);
+});
+
+document.getElementById("forgotPasswordForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const target = document.getElementById("forgotIdentityInput").value.trim();
+  const newPass = document.getElementById("forgotNewPassInput").value;
+  const u = AppState.users.find(x => x.email.toLowerCase() === target.toLowerCase() || x.handle.toLowerCase() === target.toLowerCase());
+  if (u) u.password = newPass;
+  addAuditLog(`Password reset completed for ${target}`);
+  persistState();
+  switchAuthMode("login");
+  showToast("Password updated! Please log in.");
+});
+
+PulseDB.listenCloudUpdates((remote) => {
+  Object.assign(AppState, remote);
+  syncCoins();
+  renderFeed();
+});
+
+syncCoins();
+updateNotifBadge();
+renderProfile();
+renderFeed();
+
+  </script>
+  <script src="js/zaygram-payments.js"></script>
+  <script src="js/zaygram-supabase-config.js"></script>
+  <script src="js/zaygram-status.js"></script>
+  <script src="js/zaygram-chat-calls.js"></script>
+
+  <div id="pwaTools" style="position:fixed;right:12px;bottom:84px;z-index:9999;display:flex;flex-direction:column;gap:8px;max-width:190px;">
+    <button id="installZaygramBtn" style="display:none !important;" type="button" style="display:none;border:1px solid rgba(255,110,199,.55);border-radius:22px;padding:10px 14px;background:linear-gradient(135deg,#ff2a9d,#7b2cff);color:#fff;font-weight:800;box-shadow:0 8px 24px #0008;">⬇ Install ZAYGRAM</button>
+  </div>
+
+  
+</body>
+</html>

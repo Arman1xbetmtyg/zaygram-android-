@@ -1,0 +1,18 @@
+{
+  "name": "zaygram-android",
+  "version": "1.0.0",
+  "description": "ZAYGRAM Native Android Application",
+  "private": true,
+  "scripts": {
+    "sync": "npx cap sync android",
+    "build:apk": "cd android && ./gradlew assembleDebug",
+    "build:aab": "cd android && ./gradlew bundleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/core": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

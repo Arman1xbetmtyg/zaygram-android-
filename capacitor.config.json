@@ -1,0 +1,16 @@
+{
+  "appId": "com.zaygram.mobile",
+  "appName": "ZAYGRAM",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#030006",
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false,
+    "backgroundColor": "#030006"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

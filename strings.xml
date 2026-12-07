@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ZAYGRAM</string>
+    <string name="title_activity_main">ZAYGRAM</string>
+    <string name="package_name">com.zaygram.mobile</string>
+    <string name="custom_url_scheme">com.zaygram.mobile</string>
+</resources>

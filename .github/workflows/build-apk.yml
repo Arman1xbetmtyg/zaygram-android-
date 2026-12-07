@@ -8,6 +8,7 @@ on:
 jobs:
   build-apk:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -18,15 +19,30 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      # ANDROID SDK FIX
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          cmdline-tools-version: 15859902
+          accept-android-sdk-licenses: true
+          log-accepted-android-sdk-licenses: false
+          packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
       - name: Prepare Android project structure
         run: |
           mkdir -p android/app/src/main/java/com/zaygram/mobile
-          mkdir -p android/app/src/main/res/values android/app/src/main/res/xml
-          mkdir -p android/app/src/main/res/mipmap-mdpi android/app/src/main/res/mipmap-hdpi android/app/src/main/res/mipmap-xhdpi android/app/src/main/res/mipmap-xxhdpi android/app/src/main/res/mipmap-xxxhdpi
-          mkdir -p android/app/src/main/assets/public/css android/app/src/main/assets/public/js android/app/src/main/assets/public/icons
+          mkdir -p android/app/src/main/res/values
+          mkdir -p android/app/src/main/res/xml
+
+          mkdir -p android/app/src/main/res/mipmap-mdpi
+          mkdir -p android/app/src/main/res/mipmap-hdpi
+          mkdir -p android/app/src/main/res/mipmap-xhdpi
+          mkdir -p android/app/src/main/res/mipmap-xxhdpi
+          mkdir -p android/app/src/main/res/mipmap-xxxhdpi
+
+          mkdir -p android/app/src/main/assets/public/css
+          mkdir -p android/app/src/main/assets/public/js
+          mkdir -p android/app/src/main/assets/public/icons
 
           [ -f index.html ] && cp index.html android/app/src/main/assets/public/
           [ -f capacitor.config.json ] && cp capacitor.config.json android/app/src/main/assets/
@@ -34,18 +50,25 @@ jobs:
           for f in *.css; do
             [ -f "$f" ] && cp "$f" android/app/src/main/assets/public/css/
           done
+
           for f in *.js; do
             [ -f "$f" ] && cp "$f" android/app/src/main/assets/public/js/
           done
+
           for f in icon-*.png; do
             [ -f "$f" ] && cp "$f" android/app/src/main/assets/public/icons/
           done
 
           [ -f AndroidManifest.xml ] && cp AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+
           [ -f MainActivity.java ] && cp MainActivity.java android/app/src/main/java/com/zaygram/mobile/MainActivity.java
+
           [ -f strings.xml ] && cp strings.xml android/app/src/main/res/values/strings.xml
+
           [ -f styles.xml ] && cp styles.xml android/app/src/main/res/values/styles.xml
+
           [ -f file_paths.xml ] && cp file_paths.xml android/app/src/main/res/xml/file_paths.xml
+
           [ -f proguard-rules.pro ] && cp proguard-rules.pro android/app/proguard-rules.pro
 
           for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
@@ -61,6 +84,7 @@ jobs:
                   gradlePluginPortal()
               }
           }
+
           dependencyResolutionManagement {
               repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
               repositories {
@@ -68,6 +92,7 @@ jobs:
                   mavenCentral()
               }
           }
+
           rootProject.name = "ZAYGRAM"
           include ':app'
           EOF
@@ -87,19 +112,24 @@ jobs:
             cat << 'EOF' > android/app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
               <uses-permission android:name="android.permission.INTERNET" />
+
               <application
                   android:allowBackup="true"
                   android:label="ZAYGRAM"
                   android:supportsRtl="true"
                   android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
+
                   <activity
                       android:name=".MainActivity"
                       android:exported="true">
+
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN" />
                           <category android:name="android.intent.category.LAUNCHER" />
                       </intent-filter>
+
                   </activity>
               </application>
           </manifest>
@@ -117,15 +147,21 @@ jobs:
           import android.webkit.WebViewClient;
 
           public class MainActivity extends Activity {
+
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
+
                   WebView webView = new WebView(this);
+
                   WebSettings settings = webView.getSettings();
                   settings.setJavaScriptEnabled(true);
                   settings.setDomStorageEnabled(true);
+
                   webView.setWebViewClient(new WebViewClient());
+
                   webView.loadUrl("file:///android_asset/public/index.html");
+
                   setContentView(webView);
               }
           }
@@ -153,6 +189,7 @@ jobs:
                   release {
                       minifyEnabled false
                   }
+
                   debug {
                       minifyEnabled false
                   }
@@ -173,6 +210,11 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
+
+      - name: Verify Android SDK
+        run: |
+          java -version
+          sdkmanager --list_installed
 
       - name: Build Debug APK
         working-directory: ./android
